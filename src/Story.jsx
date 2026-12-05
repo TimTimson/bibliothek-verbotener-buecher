@@ -1,5 +1,6 @@
 // Seite: Hero → Intro → Scrollytelling über dem festgehaltenen Regal → „Selbst entdecken“ → Methodik und Quellen.
 // Schritte in STEPS, Beispielbücher in EXAMPLES (fehlt eine ID, wird ein passendes Buch gesucht).
+import { SCROLL } from "./motion.js";
 import {
   Fragment,
   useCallback,
@@ -95,7 +96,7 @@ const jumpTo = (id) => (e) => {
   e.preventDefault();
   document
     .getElementById(id)
-    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    ?.scrollIntoView({ behavior: SCROLL, block: "start" });
 };
 
 // Quellenverweise: <Fn k="…" /> im Text, Nummer = Position in NOTES
@@ -688,7 +689,7 @@ export default function Story() {
       <section className="intro-col">
         <p className="lede">
           Um die NS-Ideologie in der Bevölkerung zu verbreiten, gründete
-          Propagandaminister Joseph Goebbels 1933 die
+          Propagandaminister Joseph Goebbels 1933 in Berlin die
           Reichs&shy;schrifttums&shy;kammer. Diese gab ab 1935 die{" "}
           <i>Liste des schädlichen und unerwünschten Schrifttums</i> heraus. Sie
           enthielt über 500 Autor*innen und über 4.000 Bücher, die fortan nicht
@@ -717,15 +718,18 @@ export default function Story() {
           >
             Berlin Open Data
           </a>{" "}
-          verfügbar und wird auf dieser Website als interaktive Bibliothek
-          gezeigt. Scrolle weiter, um mehr über die Bibliothek zu erfahren, oder{" "}
+          verfügbar und wurde für diese Bibliothek mit weiteren Infos
+          angereichert. Sie gibt Einblicke in einen vergangenen, rechtsradikalen
+          Kulturkampf der heutzutage wieder an Bedeutung gewinnt und zeigt die
+          Wichtigkeit von Literatur für eine politische Opposition. Scrolle
+          weiter für eine Führung durch die Bibliothek, oder{" "}
           <a href="#erkunden" onClick={jumpTo("erkunden")}>
             springe direkt zur interaktiven Darstellung
           </a>
           , um die Bücher selbst zu erkunden. Mehr zur Methodik und Quellen
           findest du am{" "}
           <a href="#methodik" onClick={jumpTo("methodik")}>
-            Ende der Seite
+            Ende der&nbsp;Seite
           </a>
           .
         </p>
@@ -873,7 +877,7 @@ function Explore({ B, colors, openId, onOpen }) {
     if (target.mode !== "near") return;
     const el = graphicRef.current;
     if (el && Math.abs(el.getBoundingClientRect().top) > 1)
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      el.scrollIntoView({ behavior: SCROLL, block: "start" });
   }, [target]);
 
   const changeGroup = (g) => {

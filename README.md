@@ -62,7 +62,7 @@ Mit `DEBUG="Vorname|Nachname" npm run data:enrich` werden die bestbewerteten Kan
 ### Händische Themen-Zuordnung
 
 Im Entwicklungsserver öffnet `http://localhost:5173/#zuordnen` eine Arbeitsansicht (im öffentlichen Build nicht enthalten).
-Dort lassen sich Werke einzeln einem Thema zuordnen; Tastatur: Ziffern = Thema, Enter = Vorschlag, ← → blättern, Z = rückgängig.
+Dort lassen sich Werke einzeln einem Thema zuordnen. So können falsch zugeordnete Titel leicht bearbeitet und die Datenqualität verbessert werden.
 Die Zuordnungen speichert der Dev-Server über `POST /api/themen` (siehe `vite.config.js`) nach `public/data/themen_manuell.json`;
 sie gehen allen automatischen Zuordnungen vor.
 
