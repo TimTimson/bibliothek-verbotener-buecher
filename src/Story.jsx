@@ -1040,7 +1040,7 @@ function Explore({ B, colors, openId, onOpen }) {
 // Methodik und Quellen (unter der Erkundung)
 // ---------------------------------------------------------------------------------------------
 // Öffentliches Repository mit dem Quellcode (MIT-Lizenz) – vor der Einreichung eintragen
-const REPO_URL = null;
+const REPO_URL = "https://github.com/TimTimson/bibliothek-verbotener-buecher";
 const A = ({ href, children }) => (
   <a href={href} target="_blank" rel="noreferrer">
     {children}
