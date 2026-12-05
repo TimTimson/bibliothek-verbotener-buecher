@@ -36,7 +36,7 @@ export default function Zuordnen() {
   const [checks, setChecks] = useState({})
   useEffect(() => {
     const load = (url) => fetch(url).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
-    load(`${import.meta.env.BASE_URL}data/themen_pruefen.json`).then((pruefen) => setChecks({ pruefen }))
+    load('/data/themen_pruefen.json').then((pruefen) => setChecks({ pruefen }))
   }, [])
   const isCheck = mode === 'pruefen'
   const check = isCheck ? checks[mode] : null

@@ -546,7 +546,7 @@ export default function Story() {
               body: (
                 <>
                   <p>
-                    Neben Sachbüchern, wurden auch Romane, Erzählungen, Gedichte
+                    Neben Sachbüchern wurden auch Romane, Erzählungen, Gedichte
                     oder Dramen verboten. Ein prominentes Beispiel ist der
                     Antikriegsroman <i>In einem anderen Land</i> von Ernest
                     Hemingway. Dieser stand auch auf den <i>Schwarzen Listen</i>{" "}
@@ -602,7 +602,7 @@ export default function Story() {
                     Standorte. Berlin und Leipzig waren wichtige Verlagsstädte.
                     Nach der Machtübernahme der Nationalsozialisten 1933 wurden
                     viele Verlage geschlossen, weshalb ab dieser Zeit
-                    ausländische Verläge wie die Verlagsgenossenschaft
+                    ausländische Verlage wie die Verlagsgenossenschaft
                     ausländischer Arbeiter aus Moskau immer relevanter wurden.
                     <Fn k={["daten", "bpb"]} />
                   </p>
@@ -717,7 +717,7 @@ export default function Story() {
           <i>Liste des schädlichen und unerwünschten Schrifttums</i> heraus. Sie
           enthielt über 500 Autor*innen und über 4.000 Bücher, die fortan nicht
           mehr verlegt, verkauft oder in Bibliotheken verliehen werden durften.
-          Darunter waren Werke jüdischer oder opositioneller Autor*innen, aber
+          Darunter waren Werke jüdischer oder oppositioneller Autor*innen, aber
           auch Antikriegsliteratur und Bücher über Sexualität oder die Rolle der
           Frau.
           <Fn k="zfg" />
@@ -837,7 +837,10 @@ export default function Story() {
             Tim Hönig
           </a>
           . <br />
-          Stand Dezember 2026.
+          Stand Dezember 2026 ·{" "}
+          <a href="https://honigmitoe.de/privacy/" target="_blank" rel="noreferrer">
+            Impressum und Datenschutz
+          </a>
         </p>
       </footer>
     </main>

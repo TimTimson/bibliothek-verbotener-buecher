@@ -1,13 +1,13 @@
-import { StrictMode, useEffect, useState } from 'react'
+import { StrictMode, Suspense, lazy, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import './shelf.css'
 import './raster.css'
 import Story from './Story.jsx'
-import Zuordnen from './Zuordnen.jsx'
-
-// Eine Seite (Scrollytelling + Erkundung). #zuordnen = Arbeitsansicht für die händische Themen-Zuordnung.
-const current = () => (location.hash.slice(1) === 'zuordnen' ? 'zuordnen' : 'story')
+// Eine Seite (Scrollytelling + Erkundung). #zuordnen = Arbeitsansicht für die händische Themen-Zuordnung –
+// nur im Dev-Server (speichert über /api/themen); im öffentlichen Build ist sie nicht enthalten.
+const Zuordnen = import.meta.env.DEV ? lazy(() => import('./Zuordnen.jsx')) : null
+const current = () => (Zuordnen && location.hash.slice(1) === 'zuordnen' ? 'zuordnen' : 'story')
 
 function Root() {
   const [view, setView] = useState(current)
@@ -20,7 +20,7 @@ function Root() {
     return (
       <>
         <nav className="topnav"><a href="#">← Verbannte Bücher</a><span className="brand">Themen zuordnen</span></nav>
-        <Zuordnen />
+        <Suspense fallback={null}><Zuordnen /></Suspense>
       </>
     )
   }

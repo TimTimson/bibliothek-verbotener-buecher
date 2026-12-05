@@ -47,7 +47,7 @@ Ausführliche Beschreibung von Quellen, Abgleich, Bewertung und Grenzen: **[METH
 
 ### Händische Themen-Zuordnung
 
-Im Entwicklungsserver öffnet `#zuordnen` eine Arbeitsansicht. Dort lassen sich Werke einzeln einem Thema zuordnen.
+Im Entwicklungsserver (`npm run dev`) öffnet `#zuordnen` eine Arbeitsansicht; im öffentlichen Build ist sie nicht enthalten. Dort lassen sich Werke einzeln einem Thema zuordnen.
 Die Zuordnungen werden nach `public/data/themen_manuell.json` gespeichert und gehen den automatischen Zuordnungen vor.
 
 ## Aufbau der Website
