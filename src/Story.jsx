@@ -1131,20 +1131,15 @@ function Sources({ B }) {
 
       <h3>Werkzeuge und KI</h3>
       <p>
-        Die Daten wurden mit Skripten in Node.js aufbereitet und angereichert.
-        Die Website ist mit <A href="https://react.dev">React</A>,{" "}
-        <A href="https://d3js.org">d3</A> und{" "}
-        <A href="https://vite.dev">Vite</A> gebaut. Beim Programmieren der
-        Website und der Aufbereitungsskripte, bei Vorschlägen für die
-        automatische Themenzuordnung und bei der Suche nach Belegen für die
-        Texte wurde das KI-Werkzeug{" "}
-        <A href="https://www.anthropic.com/claude">Claude</A> (Anthropic) über
-        Claude Code eingesetzt. Fragestellung, Auswahl der Daten und Beispiele,
-        Gestaltung und Texte wurden selbst entschieden und verfasst. Die
-        Ergebnisse wurden geprüft: Themenzuordnungen, die die KI als fraglich
-        markiert hatte, wurden einzeln von Hand entschieden. Die Abgleiche mit
-        Wikidata und GND wurden stichprobenartig gesichtet, und die Aussagen im
-        Text sind mit Quellen belegt.
+        Beim Programmieren, bei Vorschlägen für die automatische
+        Themenzuordnung und bei der Suche nach Belegen wurde das KI-Werkzeug{" "}
+        <A href="https://www.anthropic.com/claude">Claude</A> (Anthropic)
+        eingesetzt. Fragestellung, Auswahl der Daten und Beispiele, Gestaltung
+        und Texte wurden selbst entschieden und verfasst. Fragliche
+        Themenzuordnungen wurden einzeln von Hand entschieden, die Abgleiche
+        mit Wikidata und GND stichprobenartig gesichtet. Details zu Werkzeugen
+        und Ablauf stehen im{" "}
+        {REPO_URL ? <A href={REPO_URL}>Repository</A> : "Repository"}.
       </p>
 
       <h3>Lizenzen</h3>
@@ -1182,16 +1177,7 @@ function Sources({ B }) {
         </A>
         , Autor*innen über den jeweils verlinkten Artikel); Kartendaten von{" "}
         <A href="https://www.naturalearthdata.com">Natural Earth</A>{" "}
-        (gemeinfrei) über{" "}
-        <A href="https://github.com/topojson/world-atlas">world-atlas</A> (ISC).
-      </p>
-      <p>
-        Software und Schriften: React (MIT), d3 (ISC), topojson-client (ISC),
-        Vite (MIT); <A href="https://fonts.google.com/specimen/Jost">Jost</A>{" "}
-        von Owen Earl (
-        <A href="https://openfontlicense.org">SIL Open Font License 1.1</A>),{" "}
-        <A href="https://fonts.google.com/icons">Material Symbols</A> von Google
-        (<A href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</A>).
+        (gemeinfrei).
       </p>
 
       <h3>Quellen im Text</h3>
