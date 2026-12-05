@@ -1162,10 +1162,13 @@ function Sources({ B }) {
         .
       </p>
       <p>
-        Verwendete Daten: Liste der verbannten Bücher (
+        Verwendete Daten: Liste der verbannten Bücher, BerlinOnline GmbH /
+        Berlin.de (
         <A href="https://daten.berlin.de/datensaetze/simple_search_wwwberlindeverbanntebuechersuche">
           daten.berlin.de
         </A>
+        ,{" "}
+        <A href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY</A>
         ); Wikidata, GND/lobid und die Katalogdaten der Deutschen
         Nationalbibliothek, des K10plus und des B3Kat (
         <A href="https://creativecommons.org/publicdomain/zero/1.0/deed.de">

@@ -78,7 +78,7 @@ geprüft (siehe Abschnitt „Werkzeuge und KI“ auf der Website).
 - **Quellcode:** [MIT](LICENSE)
 - **Texte, Grafiken und Visualisierungen:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de), Namensnennung: Tim Hönig
 - **Daten:**
-  - Liste der verbannten Bücher, daten.berlin.de (Lizenz laut Datensatzseite)
+  - Liste der verbannten Bücher, BerlinOnline GmbH / Berlin.de, [daten.berlin.de](https://daten.berlin.de/datensaetze/simple_search_wwwberlindeverbanntebuechersuche): CC BY
   - Wikidata, GND/lobid, DNB, K10plus, B3Kat: CC0
   - Texte aus der deutschsprachigen Wikipedia: CC BY-SA 4.0
   - Natural Earth: gemeinfrei
