@@ -56,12 +56,8 @@ const HALF =
 const IGNORE =
   /^(Literatur|Deutsch|Deutschland|Deutsches .*|Deutsches Reich|Preußen|Bayern|Berlin|Wien|Provinz .*|Ostpreußen|Geschichte|Europa|Osteuropa|Österreich.*|Spanien|Italien|Frankreich|Großbritannien|Schweiz|Tschechoslowakei|Böhmen|Ungarn|Bulgarien|Donauländer|Französisch|Englisch|Russisch|Ungarisch|Polnisch|Tschechisch|Spanisch|Italienisch|Niederländisch|Slowakisch|Jiddisch|Hebräisch|Dänisch|Schwedisch|Norwegisch|Amerikanisch)$/;
 
-/** Buch → Themen-Schlüssel: Gesamtwerk (→ Sonstige) > händisch (manual[id]) > Schlagwort-Cluster > automatisch sicher (auto[id], scripts/themes.mjs) */
-export function themeOf(b, manual, auto) {
-  return themeSource(b, manual, auto)[0];
-}
-
-/** [Thema, Herkunft]; Herkunft: 'ges' | 'manual' | 'schlagwort' | 'katalog' | 'hinweis' | null */
+/** Buch → [Thema, Herkunft]. Rangfolge: Gesamtwerk (→ Sonstige) > händisch > Schlagwörter > automatisch sicher.
+ *  Herkunft: 'ges' | 'manual' | 'schlagwort' | 'katalog' | 'hinweis' | null */
 const MERGED = { rel: "culture" };
 const norm = (k) => MERGED[k] ?? k;
 export function themeSource(b, manual, auto) {

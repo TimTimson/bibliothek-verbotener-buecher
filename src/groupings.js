@@ -4,7 +4,7 @@ import { ALL_CLUSTERS, themeSource } from "./clusters.js";
 
 export const OK = new Set(["hoch", "mittel"]); // sichere Zuordnung der Autor*in
 export const onBurnList = (b) => !!b.burn_list && b.burn_list !== "ausgenommen";
-export const ORDER = new Map(ALL_CLUSTERS.map(([k], i) => [k, i]));
+const ORDER = new Map(ALL_CLUSTERS.map(([k], i) => [k, i]));
 export const COLOR = new Map(ALL_CLUSTERS.map(([k, , c]) => [k, c]));
 
 /** Anführungszeichen in Texten aus den Daten als Guillemets: „…“ / “…” / "…" → »…«, ‚…‘ → ›…‹ */
