@@ -1,6 +1,4 @@
-// Ortsnamen für die Rückseite (Karte und Lebensdaten): Stadtteile, Bezirke, Krankenhäuser und Adressen aus
-// Wikidata werden auf die Stadt gekürzt („16. Arrondissement von Paris“ → „Paris“, „Berlin-Lichterfelde“ → „Berlin“).
-// Lager, Haftanstalten und Hinrichtungsstätten bleiben stehen – sie sagen etwas über den Tod der Person.
+// Ortsnamen auf die Stadt kürzen („16. Arrondissement von Paris“ → „Paris“); Lager und Haftanstalten bleiben stehen.
 
 // Einzelfälle, die sich nicht über ein Muster erkennen lassen
 const FIXED = {
@@ -26,7 +24,6 @@ const FIXED = {
   "Washington, D.C.": "Washington",
 };
 
-/** Ortsname → Name der Stadt (unbekannte Muster unverändert) */
 export function cityOf(name) {
   if (!name) return name;
   const n = name.trim();

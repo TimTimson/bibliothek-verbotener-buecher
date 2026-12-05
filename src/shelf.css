@@ -31,7 +31,6 @@
   font-weight: 500;
 }
 
-/* Regal-Seite */
 :root {
   --wood: #d9cbb4;
   --wood-edge: #b8a582;
@@ -44,7 +43,7 @@
   }
 }
 
-/* Bücherregal: Leiste, Bühne (Gesamtübersicht / Nahansicht), Übersichtskarte */
+/* Bücherregal */
 
 .hits {
   color: var(--text-secondary);
@@ -96,7 +95,6 @@
   font-size: var(--fs-small);
   color: var(--text-primary);
 }
-/* Autor*in, darunter der Titel in Versalien (wie auf dem Cover) */
 .shelf-tip b {
   font-weight: 500;
   font-size: var(--fs-small);
@@ -124,8 +122,7 @@
 .near-inner.anim {
   transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-/* Trenner: Balken über die volle Buchhöhe, Beschriftung darüber auf halbtransparentem Grund (überdeckt die Zeile darüber) */
-/* Gruppenschild in der Nahansicht: belegt einen Buchplatz, Maße wie .cv-head / .cv-year (--k = Cover-Maßstab) */
+/* Gruppenschild: belegt einen Buchplatz, Maße wie .cv-head / .cv-year (--k = Cover-Maßstab) */
 .sep {
   position: absolute;
   z-index: 2;
@@ -133,7 +130,7 @@
   color: var(--text-primary);
   pointer-events: none;
   box-sizing: border-box;
-  border: 1px solid var(--text-primary); /* Rahmen in Buchgröße */
+  border: 1px solid var(--text-primary);
   border-radius: 1px;
 }
 .sep-count {
@@ -153,9 +150,7 @@
   position: absolute;
   left: calc(15px * var(--k));
   right: calc(14px * var(--k));
-  top: calc(
-    14px * var(--k) + 9.5px * var(--k) * 1.25 + 3px * var(--k)
-  ); /* Oberkante des Cover-Titels */
+  top: calc(14px * var(--k) + 9.5px * var(--k) * 1.25 + 3px * var(--k));
   font-size: calc(26px * var(--k));
   line-height: 1.12;
   font-weight: 500;
@@ -168,8 +163,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-/* Pfeil etwas größer als die Versalhöhe des Gruppennamens (Jost: 0,7 em), Grundlinie auf Höhe von Jahr/Ort;
-   Kontur in Füllfarbe macht die Linien dicker (Einheit: viewBox, 16 = Pfeilhöhe) */
+/* Kontur in Füllfarbe macht den Pfeil kräftiger (Einheit: viewBox) */
 .sep .sep-arrow {
   position: absolute;
   left: calc(15px * var(--k));
@@ -236,7 +230,7 @@
 .cover.has-img .cv-title {
   -webkit-line-clamp: 5;
 }
-/* Porträt: Duplex aus dunkler und heller Cover-Farbe (SVG-Filter #duo-<thema> in Shelf.jsx) */
+/* Porträt als Duplex: SVG-Filter #duo-<thema> in ShelfStage.jsx */
 .cv-portrait {
   position: absolute;
   left: 50%;
@@ -274,7 +268,6 @@
     transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1),
     box-shadow 0.22s;
 }
-/* Hover (nur Bücher mit Rückseite): etwas größer, weiterer Schatten */
 .near.interactive .cover.clickable:hover {
   transform: scale(1.04);
   z-index: 3;
@@ -289,7 +282,7 @@
   visibility: hidden;
 }
 .near.interactive .cover.clickable:hover 
-/* Aufgeklapptes Buch (BookFlip.jsx): Vorder- und Rückseite, Drehung um die senkrechte Achse */
+/* Aufgeklapptes Buch (BookFlip.jsx) */
 .flip-wrap {
   position: fixed;
   inset: 0;
@@ -347,7 +340,6 @@
   flex-direction: column;
   font-family: var(--ui);
 }
-/* Text oben, nimmt den Platz bis zur Karte; Wikipedia-Texte werden gekürzt, bis er passt (BookFlip.jsx) */
 .fb-text {
   flex: 1 1 auto;
   min-height: 0;
@@ -374,13 +366,10 @@
   display: block;
   width: 100%;
   height: auto;
-  margin-top: calc(
-    var(--fs-text) * var(--lh-small)
-  ); /* immer eine Zeile Abstand zum Text */
+  margin-top: calc(var(--fs-text) * var(--lh-small));
   flex: none;
   font-family: var(--ui);
 }
-/* Meer: Schriftfarbe des Covers, stark aufgehellt; Land in Cover-Farbe darüber */
 .fb-map .sea {
   fill: currentColor;
   opacity: 0.16;
@@ -414,7 +403,6 @@
   stroke-linejoin: round;
   paint-order: stroke;
 }
-/* Schließen außerhalb des Buchs (rechts oben daneben; auf schmalen Bildschirmen darüber) */
 .fb-close {
   position: absolute;
   top: 0;
@@ -446,9 +434,9 @@
 .flip-face.back .cv-tex {
   z-index: 2;
   opacity: 0.6;
-} /* Textur auf der Rückseite schwächer, damit der Text lesbar bleibt */
+}
 
-/* Papier-Textur über dem ganzen Cover (Multiplizieren) */
+/* Papier-Textur */
 .cv-tex {
   position: absolute;
   inset: 0;
@@ -468,7 +456,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Übersichtskarte in der Ecke */
+/* Übersichtskarte */
 .minimap {
   position: absolute;
   right: 20px;
@@ -478,7 +466,6 @@
   gap: 6px;
   justify-items: end;
 }
-/* Nahansicht (Erkundung): zurück zur Gesamtübersicht, links oben */
 .zoom-out {
   position: absolute;
   left: 16px;
@@ -537,113 +524,20 @@
   }
 }
 
-/* Karteikarte */
-.book-card {
-  position: fixed;
-  z-index: 50;
-  top: 64px;
-  right: 16px;
-  bottom: 16px;
-  width: min(420px, calc(100vw - 32px));
-  overflow-y: auto;
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.22);
-  padding: 20px 22px;
-}
-.book-card h2 {
-  margin: 4px 0 4px;
-  font-size: 20px;
-  line-height: 1.25;
-}
-.book-card h3 {
-  margin: 0;
-  font-size: 15px;
-}
-.book-card .close {
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  border: 0;
-  background: none;
-  font-size: 24px;
-  line-height: 1;
-  color: var(--text-secondary);
-  cursor: pointer;
-}
-.book-card dl {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 4px 12px;
-  margin: 14px 0;
-  font-size: 13px;
-}
-.book-card dt {
-  color: var(--text-secondary);
-}
-.book-card dd {
-  margin: 0;
-}
-.book-card .desc {
-  font-size: 13px;
-  color: var(--text-primary);
-}
-.book-card figure {
-  margin: 0;
-  width: 96px;
-  flex: none;
-}
-.book-card figure img {
-  width: 96px;
-  height: 124px;
-  object-fit: cover;
-  object-position: center 20%;
-  border-radius: 2px;
-  display: block;
-}
-.book-card figcaption {
-  font-size: 10px;
-  color: var(--text-secondary);
-  margin-top: 4px;
-  overflow-wrap: anywhere;
-}
-.book-card figcaption a {
-  color: inherit;
-}
-.book-card .links {
-  display: flex;
-  gap: 12px;
-  font-size: 12px;
-}
-.book-card .links a {
-  color: var(--text-secondary);
-}
-
-/* ------------------------------------------------------------------------------------------ */
-/* Seite: Hero, Intro, Scrollytelling, Erkundung                                                */
-/* ------------------------------------------------------------------------------------------ */
+/* Hero */
 h1,
 h2,
 h3,
 .stage-bar,
 .chip,
 .shelf-tip,
-.book-card,
-.minimap,
-button,
-select,
-input {
-  font-family: var(--ui);
-}
-
 .hero {
   position: relative;
   height: 100vh;
   min-height: 520px;
   overflow: hidden;
 }
-/* Cover: Rahmen ungedreht (Schatten fällt immer nach rechts unten wie bei den Büchern im Regal), Bild darin gedreht.
-   Breite in vw, aber über die Höhe gedeckelt; Cover liegen über dem Text, falls sie hineinragen. */
+/* Rahmen ungedreht (Schatten immer nach rechts unten), Bild darin gedreht */
 .hero-book {
   position: absolute;
   left: var(--x);
@@ -666,10 +560,8 @@ input {
   transform-origin: 50% 50%;
   transform: translate(-50%, -50%) rotate(var(--r));
 }
-/* Titel mittig (Mitte bei 47 % der Höhe). Darunter Strich, Untertitel und Pfeil, symmetrisch bis zum unteren Rand –
-   der Untertitel steht so mittig zwischen Titel und Rand. Strich und Pfeil wachsen mit der Höhe. */
 .hero {
-  --tw: min(55vw, 94vh); /* Titelbreite nach Entwurf */
+  --tw: min(55vw, 94vh);
   --th: calc(var(--tw) * 285 / 682);
   --tc: 47%;
 }
@@ -677,7 +569,7 @@ input {
   position: absolute;
   left: 50%;
   top: calc(var(--tc) - var(--th) / 2);
-  /* leicht nach links: in der Grafik stehen »verbotener« und »BÜCHER« rechts der Mitte (≈ 16 von 682 Einheiten) */
+  /* optisch zentriert: der Schriftzug steht in der SVG rechts der Mitte */
   transform: translateX(calc(-50% - var(--tw) * 16 / 682));
   margin: 0;
   line-height: 0;
@@ -701,7 +593,6 @@ input {
   text-align: center;
   padding: 0 20px;
 }
-/* Abstände: außen (Titel → Strich, Pfeil → Rand) gleich, innen (Strich/Pfeil ↔ Untertitel) etwas kleiner */
 .hero-below .sp {
   flex: 1;
 }
@@ -740,7 +631,7 @@ input {
   }
 }
 @media (max-width: 800px) {
-  /* Handy: eigene Anordnung nach Entwurf (Lage je Buch in HERO_BOOKS[].m), Titel ohne Linksversatz */
+  /* Handy: Lage je Buch in HERO_BOOKS[].m */
   .hero {
     --tw: 86vw;
     --tc: 47%;
@@ -759,7 +650,6 @@ input {
   .hero-book.desk {
     display: none;
   }
-  /* Übersichtskarte der Nahansicht: auf dem Handy zu klein und verdeckt Bücher */
   .minimap {
     display: none;
   }
@@ -802,7 +692,7 @@ input {
   color: inherit;
 }
 
-/* Scrollytelling: Grafik festgehalten, Textkarten schweben darüber */
+/* Scrollytelling */
 .story {
   position: relative;
   display: grid;
@@ -814,7 +704,7 @@ input {
   flex-direction: column;
   gap: 6px;
   height: 100vh;
-  padding: 0; /* Bühne randlos */
+  padding: 0;
 }
 .story-graphic {
   grid-column: 1;
@@ -883,7 +773,7 @@ input {
   font-size: 18px;
 }
 
-/* Leiste über der Grafik: „Geordnet nach …“ links, Chips mittig, Suche rechts (geöffnet überlagert sie die Chips) */
+/* Leiste: „Geordnet nach“ links, Chips mittig, Suche rechts */
 .stage-bar {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -902,7 +792,7 @@ input {
   font-size: var(--fs-small);
   white-space: nowrap;
 }
-/* „Geordnet nach“: eigenes Aufklappmenü (GroupSelect in Story.jsx) */
+/* „Geordnet nach“ (GroupSelect) */
 .gsel {
   position: relative;
   display: inline-flex;
@@ -913,7 +803,7 @@ input {
   gap: 12px;
   font: inherit;
   font-size: var(--fs-small);
-  padding: 3px 10px; /* Pfeil rechts mit demselben Abstand zum Rand wie das Label links */
+  padding: 3px 10px;
   border: 1px solid var(--border);
   border-radius: 3px;
   color: var(--text-primary);
@@ -929,7 +819,7 @@ input {
   flex: none;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.3px; /* ≈ Strichstärke von Jost Medium bei 13px (0,1 em) */
+  stroke-width: 1.3px;
   vector-effect: non-scaling-stroke;
   stroke-linecap: square;
   stroke-linejoin: miter;
@@ -1044,9 +934,7 @@ input {
   font-size: 19px;
 }
 
-/* Themen-Chips: erscheinen mit Einführung der Themen; Erkundung: Klick = nur dieses Thema */
-/* Chips als Inline-Elemente einer Textzeile: bricht die Reihe um, verteilt text-wrap: balance die Chips
-   gleichmäßig auf die Zeilen (statt einem einzelnen Chip in der letzten Zeile) */
+/* Themen-Chips: inline, damit text-wrap: balance sie gleichmäßig auf die Zeilen verteilt */
 .chips {
   display: block;
   text-align: center;
@@ -1096,9 +984,7 @@ input {
 }
 .chip.off {
   background: transparent;
-  color: var(
-    --chip-off
-  ); /* abgewählt: bewusst grau (Zustand, keine Textfarbe) */
+  color: var(--chip-off);
   border-color: color-mix(in srgb, var(--c) 70%, transparent);
 }
 .chip:focus-visible {
@@ -1106,12 +992,12 @@ input {
   outline-offset: 2px;
 }
 
-/* Erkundung: eigene Grafik, gleich aufgebaut */
+/* Erkundung */
 .explore-head {
   max-width: 770px;
   margin: 0 auto;
   padding: 20vh 20px 8vh;
-} /* wie .intro-col */
+}
 .explore-head h2 {
   font-weight: 500;
   text-transform: uppercase;
@@ -1227,7 +1113,7 @@ input {
   }
 }
 
-/* Impressum am Seitenende */
+/* Footer */
 .imprint {
   max-width: 770px;
   margin: 0 auto;
@@ -1235,7 +1121,7 @@ input {
   font-size: var(--fs-text);
   line-height: var(--lh-text);
   color: var(--text-primary);
-} /* wie .method */
+}
 .imprint-logo {
   display: block;
   width: 200px;
@@ -1254,31 +1140,21 @@ input {
   }
 }
 
-/* Links (auch Text-Knöpfe): Unterstreichung so kräftig wie der Strich von Jost Medium (≈ 0,1 em) */
+/* Links: Unterstreichung so kräftig wie der Strich von Jost Medium */
 a,
 .linkbtn {
   text-decoration-thickness: 0.1em;
   text-underline-offset: 0.2em;
 }
 
-/* Weiße Flächen einheitlich: halbtransparent mit Hintergrund-Unschärfe (Farben: --glass in index.css) */
+/* Glasflächen (--glass in index.css) */
 .topnav,
 .shelf-tip,
 .fb-close,
 .zoom-out,
 .mini-map,
-.book-card,
-.step-card,
-.gsel-btn,
-.gsel-list,
-.search-btn,
-.search-box {
-  background: var(--glass);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-}
 
-/* Quellenverweise: unauffällige hochgestellte Zahl */
+/* Quellenverweise */
 sup.fn {
   font-size: 0.62em;
   line-height: 0;
@@ -1305,7 +1181,7 @@ sup.fn a:hover {
   background: var(--chip-off, rgba(0, 0, 0, 0.06));
 }
 
-/* Textlink im Stil eines Buttons (z. B. „Gesamtübersicht“) */
+/* Text-Knopf */
 .linkbtn {
   border: 0;
   background: none;

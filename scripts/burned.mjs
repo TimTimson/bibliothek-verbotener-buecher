@@ -1,8 +1,5 @@
-// Abgleich mit den „Schwarzen Listen“ von Wolfgang Herrmann (1933), der Grundlage der Bücherverbrennungen
-// im Mai/Juni 1933. Quelle: de.wikipedia „Liste der 1933 verbrannten Bücher“ (CC BY-SA 4.0).
-//
-// Wichtig: Die Listen nennen, was ausgesondert und verbrannt werden sollte. Welche Bücher in welcher
-// Stadt tatsächlich verbrannt wurden, ist nicht titelgenau überliefert.
+// Abgleich mit den „Schwarzen Listen“ von Wolfgang Herrmann (1933); Quelle: de.wikipedia „Liste der 1933 verbrannten
+// Bücher“ (CC BY-SA 4.0). Die Listen nennen, was verbrannt werden sollte – nicht, was wo tatsächlich verbrannt wurde.
 import { fetchJSON, norm } from "./lib.mjs";
 
 const stripMarkup = (s) =>
@@ -94,7 +91,6 @@ export async function loadBurnLists() {
       entries.push(cur);
     }
   }
-  // Umfang je Eintrag
   for (const e of entries) {
     e.scope = e.isWork
       ? "Titel"

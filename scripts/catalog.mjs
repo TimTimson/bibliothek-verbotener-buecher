@@ -1,7 +1,5 @@
-// Katalogdaten der Erstausgaben:
-//   DNB (SRU, MARC21-xml, CC0)      → Titelnachweis, Seitenzahl, IDN, Digitalisat-Link
-//   K10plus (GBV/SWB, SRU, CC0)     → Basisklassifikation (BK), RVK, DDC, GND-Schlagwörter, Gattung
-//   DANTE (GBV, JSKOS)              → Klartexte der BK-Notationen
+// Katalogdaten der Erstausgaben: DNB (Nachweis, Seitenzahl), K10plus (Klassifikation, Schlagwörter, Gattung),
+// DANTE (Klartexte der BK-Notationen).
 import { fetchJSON, norm, chunk } from "./lib.mjs";
 import { fixUmlauts } from "./clean.mjs";
 

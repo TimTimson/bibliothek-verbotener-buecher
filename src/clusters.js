@@ -1,9 +1,6 @@
-// Schlagwort-Cluster: GND-Schlagwörter der Kataloge (DNB/K10plus) → sechs inhaltliche Gruppen.
-// Jedes Schlagwort zählt für das erste Cluster (in PRIORITY-Reihenfolge), dessen Muster es trifft.
-// Das Cluster mit den meisten Treffern gewinnt; bei Gleichstand entscheidet ebenfalls PRIORITY.
-// Allgemeine Länder- und Kontextbegriffe zählen halb, Sprach- und Rahmenangaben gar nicht.
-// Farben = Cover-Palette aus dem Design (--th-<key> in index.css), Schrift darauf --th-<key>-ink.
-// Händische Zuordnungen mit dem Schlüssel 'rel' (Religion) zählen zu 'culture' (Kultur, Philosophie & Religion).
+// Themen: GND-Schlagwörter → sechs Cluster. Jedes Schlagwort zählt für das erste passende Cluster (PRIORITY),
+// das Cluster mit den meisten Treffern gewinnt. Allgemeine Begriffe zählen halb, Rahmenangaben gar nicht.
+// Alter Schlüssel 'rel' (Religion) zählt zu 'culture'.
 
 export const CLUSTERS = [
   [
@@ -46,8 +43,7 @@ export const CLUSTERS = [
 // Zuordnungs- und Gleichstand-Reihenfolge: Gattung vor Thema, NS/Kommunismus vor allgemeiner Politik
 const PRIORITY = ["lit", "ns", "kom", "war", "sex", "culture"];
 const BY_KEY = new Map(CLUSTERS.map((c) => [c[0], c]));
-// „Sonstige“: Gesamtwerk-Verbote („Sämtliche Schriften“ – kein Thema bestimmbar; Vorrang vor Schlagwörtern
-// und händischer Zuordnung), Werke ohne oder nur mit sonstigen Schlagwörtern und händisch „unbekannt“.
+// „Sonstige“: Gesamtwerke, Werke ohne passende Schlagwörter und händisch „unbekannt“
 export const REST = ["rest", "Sonstige", "var(--th-rest)"];
 const GES_TITLE =
   /^S[äa]mtliche Schriften\.?$|[Gg]esammelte (Werke|Schriften)|Sämtliche Veröffentlichungen/;
@@ -106,5 +102,4 @@ export function clusterOf(b) {
 
 export const ALL_CLUSTERS = [...CLUSTERS.map(([k, l, c]) => [k, l, c]), REST];
 
-/** Schriftfarbe auf der Themenfarbe */
 export const inkVar = (k) => `var(--th-${k}-ink)`;

@@ -1,9 +1,5 @@
-// Verlagsnamen ausschreiben: Die Liste kürzt Verlagsnamen bibliothekarisch ab („Internat. psychoanalyt. Verl.“,
-// „Verl. f. Lit. u. Politik“). expandPublisher() löst die Abkürzungen auf:
-//   1. feste Einträge (EXACT) für Namen, deren Grammatik die Regeln nicht treffen,
-//   2. Wortbausteine (Verl., Buchh., Anst., Ges., Nachf., f., u., d. …),
-//   3. abgekürzte Adjektive mit Endung nach dem folgenden Substantiv (Genus/Kasus), z. B. „Dt. Verlagsanst.“ → „Deutsche Verlagsanstalt“.
-// Personeninitialen („S. Fischer“, „A. de Lange“) bleiben stehen. Was nicht sicher aufzulösen ist, bleibt unverändert.
+// Abgekürzte Verlagsnamen ausschreiben („Verl. f. Lit. u. Politik“ → „Verlag für Literatur und Politik“):
+// feste Einträge, Wortbausteine und Adjektivendungen nach dem folgenden Substantiv. Unsicheres bleibt unverändert.
 
 // Ganze Namen (nach Vereinheitlichung von Leerzeichen); Schlüssel = Originalschreibweise
 const EXACT = {

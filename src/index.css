@@ -1,7 +1,7 @@
-/* Grundlagen: Farben, Schriftgrößen und Abstände als CSS-Variablen (hell/dunkel), Basis-Typografie */
+/* Variablen (hell/dunkel) und Basis-Typografie */
 :root {
   color-scheme: light;
-  /* Themenfarben (Buchcover) + Schriftfarbe darauf; in hell und dunkel gleich (Gegenstände, keine Datenreihe) */
+  /* Themenfarben der Cover + Schriftfarbe darauf (hell und dunkel gleich) */
   --th-lit: #264d79;
   --th-lit-ink: #9dc1ca;
   --th-culture: #97b8ac;
@@ -19,12 +19,11 @@
   --page: #eaeaea;
   --book-plain: #b4b4b4; /* Bücher ohne Themenfarbe (Scrollytelling, erster Schritt) */
   --surface-1: #ffffff;
-  /* Flächen über der Grafik (Textkarten, Tooltips, Knöpfe, Menüs): Weiß mit Transparenz + Hintergrund-Unschärfe */
+  /* Flächen über der Grafik: Weiß mit Transparenz und Unschärfe */
   --glass: rgba(255, 255, 255, 0.88);
   --glass-strong: rgba(255, 255, 255, 0.97); /* Hover / geöffnet */
   --glass-blur: blur(14px) saturate(1.3);
   --text-primary: #191919;
-  /* keine abgeschwächte Textfarbe: Sekundärtext (Hinweise, Bildunterschriften, Links …) steht ebenfalls in Schwarz */
   --text-secondary: var(--text-primary);
   --chip-off: #666666; /* abgewählte Themen-Chips */
   --grid: #e7e7e7;
@@ -40,13 +39,12 @@
   --series-7: #6a4ce2;
   --series-8: #ec4647;
   --neutral: #c9c9c9;
-  /* Schriftgrößen: fünf Stufen für die ganze Seite */
+  /* Schriftgrößen und Zeilenabstände */
   --fs-display: clamp(28px, 3.4vw, 42px); /* Abschnittstitel */
   --fs-heading: 23px; /* Überschriften der Story-Karten */
   --fs-lead: clamp(16px, 1.5vw, 21px); /* Intro, Hero-Untertitel */
   --fs-text: 16px; /* Fließtext, Bedienelemente, Zwischenüberschriften */
   --fs-small: 13px; /* Legenden, Chips, Tooltips, Nachweise */
-  /* Zeilenabstände dazu: Titel eng, Lauftext einheitlich */
   --lh-tight: 1.1; /* Display, Überschriften */
   --lh-lead: 1.4; /* Intro, Hero-Untertitel */
   --lh-text: 1.4; /* Fließtext */
@@ -86,7 +84,6 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--text-primary);
-  /* Einzige Schrift: Jost Medium (500) in verschiedenen Größen; Icons: Material Symbols */
   --ui: "Jost", system-ui, sans-serif;
   font:
     500 var(--fs-text)/var(--lh-text) "Jost",
@@ -158,31 +155,6 @@ select,
   margin-right: 6px;
   vertical-align: -1px;
 }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-th {
-  text-align: left;
-  color: var(--text-secondary);
-  font-weight: 500;
-  border-bottom: 1px solid var(--axis);
-  padding: 6px 8px;
-}
-td {
-  border-bottom: 1px solid var(--grid);
-  padding: 8px;
-  vertical-align: top;
-}
-td.t {
-  font-weight: 500;
-  min-width: 160px;
-}
-td.desc {
-  min-width: 320px;
-  color: var(--text-secondary);
-}
 a.src {
   margin-left: 6px;
   font-size: 11px;
@@ -196,13 +168,7 @@ footer {
   max-width: 860px;
 }
 
-/* Porträts in der Titeltabelle */
-td.author {
-  min-width: 200px;
-}
-
-/* Einheitlich Jost Medium: auch Überschriften, fett ausgezeichnete Texte und Formularelemente.
-   Werktitel, Verlage u. ä. stehen in <i>…</i> und erscheinen im Kursivschnitt (Jost Medium Italic). */
+/* Eine Schrift: Jost Medium, kursiv für Werktitel und Verlage (<i>) */
 h1,
 h2,
 h3,

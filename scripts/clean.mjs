@@ -1,12 +1,6 @@
 // Bereinigung der Titel und Zusatzinfos aus der Originalliste (1938).
 
-// ---------------------------------------------------------------------------------------------
 // Tilde auflösen: „Ordnungswort, Rest mit ~“ → Rest, in dem ~ durch das Ordnungswort ersetzt ist.
-//   „Sinne, Die fünf ~. Ihr Einfluss …“   → „Die fünf Sinne. Ihr Einfluss …“
-//   „Sowjetunion, 15 Jahre ~.“             → „15 Jahre Sowjetunion“
-//   „Roda-Roda. --~ und die 40 Schurken“   → „Roda-Roda und die 40 Schurken“
-//   „Sämtliche Schriften von und über ~“   → ~ steht für den Namen der Autor*in
-// ---------------------------------------------------------------------------------------------
 function resolveTilde(title, authorName) {
   if (!title.includes("~")) return title;
   let t;
@@ -30,10 +24,7 @@ function resolveTilde(title, authorName) {
   return t;
 }
 
-// ---------------------------------------------------------------------------------------------
 // Transliterierte Umlaute zurückwandeln (Fuehrer → Führer, Oesterreich → Österreich).
-// Nur an Positionen, die keine echten Buchstabenfolgen sind, plus Ausnahmeliste.
-// ---------------------------------------------------------------------------------------------
 const KEEP = new Set([
   // Namen und Lehnwörter mit echtem ae/oe/ue
   "israel",
@@ -107,9 +98,7 @@ export function cleanTitle(title, authorName) {
   return fixUmlauts(resolveTilde(title.trim(), authorName));
 }
 
-// ---------------------------------------------------------------------------------------------
 // Verbotsumfang und Zusatzinfos
-// ---------------------------------------------------------------------------------------------
 /** 'Gesamtwerk' (sämtliche Schriften einer Person) | 'Sämtliche Ausgaben' (des Titels) | 'Einzeltitel' */
 export function banScope(title, info) {
   if (

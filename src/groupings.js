@@ -64,8 +64,7 @@ const initial = (b) => {
   return l ? l[0].toUpperCase().normalize("NFD")[0] : null;
 };
 
-// Gruppierungen: [Bezeichnung, (Bücher in Grundreihenfolge) → [{ key, label, books }]].
-// Die Reihenfolge hier ist die Reihenfolge in der Auswahl „Geordnet nach“.
+// Gruppierungen: [Bezeichnung, Bücher → [{ key, label, books }]] – Reihenfolge = Reihenfolge in der Auswahl
 export const GROUPINGS = {
   author: [
     "Autor*in A–Z",

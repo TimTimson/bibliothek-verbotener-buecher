@@ -1,9 +1,5 @@
-// Seite: Hero („Bibliothek verbotener Bücher“) → Intro-Spalte mit Foto → Scrollytelling über dem festgehaltenen
-// Bücherregal → „Selbst entdecken“: dieselbe Grafik noch einmal, jetzt voll bedienbar.
-// Grafik-Leiste: links „Geordnet nach …“ (im Story-Teil als Text, in der Erkundung als Auswahl), Mitte Themen-Chips
-// (ab Einführung der Themen; in der Erkundung Klick = nur dieses Thema), rechts Suche (runder Knopf → Eingabe).
-// Schritte in STEPS (Text + Zielzustand der Bühne), Beispielbücher über ihre ID in EXAMPLES;
-// fehlt eine ID, wird ein passendes Buch gesucht. Texte zu Übersichten stehen mittig, zu Nahansichten links.
+// Seite: Hero → Intro → Scrollytelling über dem festgehaltenen Regal → „Selbst entdecken“ → Methodik und Quellen.
+// Schritte in STEPS, Beispielbücher in EXAMPLES (fehlt eine ID, wird ein passendes Buch gesucht).
 import {
   Fragment,
   useCallback,
@@ -19,10 +15,6 @@ import { ALL_CLUSTERS, inkVar } from "./clusters.js";
 import { prepareBooks, GROUPINGS, onBurnList, COLOR } from "./groupings.js";
 import { ShelfStage, useColors, makeSeq, nf } from "./ShelfStage.jsx";
 
-// Alternativen (IDs): kom 12382 Vogeler »Reise durch Russland«, 12367 Ibárruri »Wir werden siegen«, 13567 Pannekoek »Marxismus und Darwinismus« (verbrannt);
-// frau 1909 Reicke »Die Frauenbewegung«, 9724 Sanger »Zwangs-Mutterschaft«, 235 Havelock Ellis »Die Homosexualität«, 10963 Weirauch »Der Skorpion«;
-// ns 13057 Hitler »Mon combat« (franz. Auszüge), 1090 Wagener »Nationalsozialistische Wirtschaftsauffassung«;
-// lit 4795 Jack London »Martin Eden« (verbrannt, ohne Porträt)
 const EXAMPLES = {
   kom: [13906, (b) => b.cl === "kom" && b.a?.image_thumb && b.pub_year], // Walter Ulbricht: Revolutionäre Streikführung (1930)
   frau: [12103, (b) => b.cl === "sex" && b.a?.image_thumb], // Johanna Elberskirchen: Die Liebe des dritten Geschlechts (1904)
@@ -30,11 +22,8 @@ const EXAMPLES = {
   lit: [7249, (b) => b.cl === "lit" && onBurnList(b) && b.a?.image_thumb], // Ernest Hemingway: In einem anderen Land – Schwarze Listen 1933
   ges: [13960, (b) => b.ban_scope === "Gesamtwerk" && b.a?.image_thumb], // Bertolt Brecht: Sämtliche Schriften
 };
-// Hero: Titel-Schriftzug (SVG) und vier freigestellte Cover (public/img/hero) an den Ecken, gedreht und teils
-// angeschnitten. Lage in % der Hero-Fläche (Mittelpunkt), Breite in vw, Drehung in Grad – nach dem Entwurf (1200 × 700).
+// Hero-Cover: x/y = Mittelpunkt in %, w = Breite in vw, r = Drehung; m = Lage auf dem Handy (ohne m ausgeblendet)
 const HERO_BOOKS = [
-  // nach dem Entwurf vermessen; x/y = Mittelpunkt in %, w = Breite in vw (über die Höhe gedeckelt), r = Drehung.
-  // m = Lage auf dem Handy (nach eigenem Entwurf, w in vw); ohne m wird das Buch auf dem Handy ausgeblendet.
   {
     src: "szittya-selbstmoerderbuch-1925.png",
     alt: "Emil Szittya: Das Selbstmörderbuch (1925)",
@@ -88,8 +77,7 @@ const HERO_BOOKS = [
   },
 ];
 const img = (f) => `${import.meta.env.BASE_URL}img/hero/${f}`;
-// Platz, den die Textkarten der Nahansicht verdecken: wird je Schritt gemessen (siehe cardSpace in Story);
-// diese Werte gelten nur, bis gemessen ist
+// Platz, den die Textkarten verdecken – Startwerte, bis je Schritt gemessen ist (cardSpace)
 const CARD_SPACE = 510; // px links (Desktop)
 const CARD_SPACE_MOBILE = 330; // px unten (Handy)
 const CARD_GAP = 20; // Abstand zwischen Karte und hervorgehobenem Buch
@@ -110,8 +98,7 @@ const jumpTo = (id) => (e) => {
     ?.scrollIntoView({ behavior: "smooth", block: "start" });
 };
 
-// Quellen für Aussagen in Intro und Story: hochgestellte Zahl im Text (<Fn k="…" />), Liste unter „Methodik und Quellen“.
-// Nummer = Position in NOTES; Reihenfolge = erstes Vorkommen im Text.
+// Quellenverweise: <Fn k="…" /> im Text, Nummer = Position in NOTES
 const NOTES = [
   {
     k: "zfg",
@@ -221,7 +208,7 @@ const NOTES = [
   },
 ];
 const NOTE_NR = new Map(NOTES.map((n, i) => [n.k, i + 1]));
-/** hochgestellter Quellenverweis (eine oder mehrere Quellen: k="x" oder k={["x", "y"]}), springt zur Quellenliste */
+/** hochgestellter Quellenverweis: k="x" oder k={["x", "y"]} */
 const Fn = ({ k }) => (
   <sup className="fn">
     {[].concat(k).map((key, i) => (
@@ -257,8 +244,7 @@ const useMobile = () => {
   return m;
 };
 
-/** „Geordnet nach“-Auswahl: eigenes Aufklappmenü statt <select>, damit sich die Optionen gestalten lassen.
- *  Tastatur: ↑/↓ wählen vor, Enter/Leertaste übernimmt, Esc schließt. */
+/** „Geordnet nach“: eigenes Aufklappmenü statt <select> (gestaltbar; ↑/↓, Enter, Esc) */
 function GroupSelect({ value, onChange }) {
   const opts = Object.entries(GROUPINGS);
   const cur = Math.max(
@@ -401,7 +387,6 @@ export default function Story() {
   );
   const [sel, setSel] = useState(null);
 
-  // Kennzahlen für die Texte
   const facts = useMemo(() => {
     if (!B.length) return null;
     const counts = new Map();
@@ -621,9 +606,7 @@ export default function Story() {
     stepRefs.current.forEach((el) => el && io.observe(el));
     return () => io.disconnect();
   }, [STEPS.length]);
-  // je Schritt den von der Textkarte verdeckten Platz messen (Desktop: bis zur rechten Kante der Karte,
-  // Handy: Kartenhöhe + Abstand zum unteren Rand); vorab für alle Karten, weil das Regal beim Hineinzoomen
-  // nur einmal ausgerichtet wird
+  // je Schritt den von der Textkarte verdeckten Platz messen (vorab für alle, das Regal richtet sich nur einmal aus)
   const [cardSpace, setCardSpace] = useState([]);
   useLayoutEffect(() => {
     if (!STEPS.length) return;
@@ -844,9 +827,7 @@ export default function Story() {
   );
 }
 
-// ---------------------------------------------------------------------------------------------
-// Selbst entdecken: dieselbe Grafik, alles bedienbar
-// ---------------------------------------------------------------------------------------------
+// Selbst entdecken
 function Explore({ B, colors, openId, onOpen }) {
   const [groupBy, setGroupBy] = useState("author");
   const [target, setTarget] = useState({
@@ -856,7 +837,7 @@ function Explore({ B, colors, openId, onOpen }) {
   });
   const [q, setQ] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
-  const [only, setOnly] = useState(null); // Chip-Auswahl: nur dieses Thema zeigen
+  const [only, setOnly] = useState(null);
   const [hit, setHit] = useState(-1);
 
   const ql = fold(q.trim());
@@ -1036,10 +1017,8 @@ function Explore({ B, colors, openId, onOpen }) {
   );
 }
 
-// ---------------------------------------------------------------------------------------------
-// Methodik und Quellen (unter der Erkundung)
-// ---------------------------------------------------------------------------------------------
-// Öffentliches Repository mit dem Quellcode (MIT-Lizenz) – vor der Einreichung eintragen
+// Methodik und Quellen
+// Öffentliches Repository (MIT-Lizenz)
 const REPO_URL = "https://github.com/TimTimson/bibliothek-verbotener-buecher";
 const A = ({ href, children }) => (
   <a href={href} target="_blank" rel="noreferrer">
@@ -1047,7 +1026,6 @@ const A = ({ href, children }) => (
   </a>
 );
 function Sources({ B }) {
-  // Porträts, die auf Covern erscheinen (je Person einmal)
   const portraits = useMemo(() => {
     const m = new Map();
     for (const b of B)

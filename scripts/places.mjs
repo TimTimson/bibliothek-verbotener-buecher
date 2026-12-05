@@ -1,5 +1,4 @@
-// Verlagsorte bereinigen und geokodieren (Wikidata, CC0).
-//   „Frankfurt a/M.“ → Frankfurt am Main, „Zürich-Paris“ → Zürich (erster Ort), „— Berlin“ → Berlin
+// Verlagsorte bereinigen („Frankfurt a/M.“ → Frankfurt am Main) und über Wikidata geokodieren.
 import { sparql, chunk } from "./lib.mjs";
 
 // Mehrdeutige, abgekürzte oder historische Ortsnamen → eindeutige Wikidata-Bezeichnung
@@ -159,7 +158,6 @@ export async function geocodePlaces(names) {
         .map(Number) ?? [];
     return lon > -12 && lon < 45 && lat > 34 && lat < 72;
   };
-  // 1. Feste IDs
   for (const batch of chunk(fixed, 150)) {
     const r =
       await sparql(`SELECT ?item ?c ?label ?cl WHERE { VALUES ?item { ${batch.map((n) => "wd:" + QID[n]).join(" ")} }
@@ -179,7 +177,7 @@ export async function geocodePlaces(names) {
       }
     }
   }
-  // 2. Übrige über die deutsche oder englische Bezeichnung; bei mehreren Treffern der bekannteste Ort
+  // Übrige über die deutsche oder englische Bezeichnung
   for (const batch of chunk(free, 60)) {
     const values = batch
       .flatMap((n) =>

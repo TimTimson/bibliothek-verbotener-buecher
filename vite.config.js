@@ -43,7 +43,6 @@ function themenStore() {
   };
 }
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), themenStore()],
   // die Zuordnungsdatei nicht beobachten, sonst lädt die Seite bei jedem Speichern neu

@@ -1,15 +1,6 @@
-// Automatische Themen-Zuordnung für Werke, die aus den Schlagwörtern kein Thema bekommen („unbekannt“).
-// Läuft nach enrich.mjs; liest books.json, authors.json und die händischen Zuordnungen,
-// schreibt public/data/themen_auto.json (für die App) und data/themen_auto.csv (zur Durchsicht).
-//
-// Stufe 1 – Katalogerschließung (gilt als sicher):
-//   a) weitere Verbundkataloge nach Titel + Autor*in: lobid (hbz), B3Kat (BVB)
-//      → zusätzliche GND-Schlagwörter, die durch dieselben Cluster-Regeln laufen wie in der App
-//   b) Basisklassifikation (BK), Sachgruppe und Gattung, die schon aus DNB/K10plus vorliegen
-// Stufe 2 – Hinweise (sicher nur, wenn sie sich nicht widersprechen und zusammen ≥ 2 Punkte ergeben):
-//   Titelwörter (2 Punkte), andere Werke derselben Autor*in (1), Verlag (1), Partei der Autor*in laut Wikidata (1)
-//
-// Aufruf: node scripts/themes.mjs [--sample N]
+// Automatische Themen für Werke ohne Thema aus den Schlagwörtern (läuft nach enrich.mjs).
+// Stufe 1: Schlagwörter aus lobid und B3Kat, Klassifikation aus DNB/K10plus. Stufe 2: Hinweise aus Titel,
+// Autor*in, Verlag und Partei (sicher ab 2 Punkten ohne Widerspruch). Aufruf: node scripts/themes.mjs [--sample N]
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -56,9 +47,7 @@ if (SAMPLE)
   open = open.filter((_, i) => i % Math.ceil(open.length / SAMPLE) === 0);
 console.log(`Offene Werke: ${open.length}`);
 
-// ---------------------------------------------------------------------------------------------
 // Stufe 1a: weitere Kataloge
-// ---------------------------------------------------------------------------------------------
 const lastNamesOf = (b) => {
   const a = authorByKey.get(b.author_key);
   const names = new Set(
@@ -205,9 +194,7 @@ await Promise.all(
   }),
 );
 
-// ---------------------------------------------------------------------------------------------
 // Stufe 1b: Klassifikationen aus DNB/K10plus
-// ---------------------------------------------------------------------------------------------
 // BK-Notation → Thema (Präfix; längster Treffer gilt)
 const BK = [
   ["17.97", "lit"],
@@ -301,9 +288,7 @@ function stage1(b) {
   return { t: ranked[0][0], why: why.filter((w) => w).join("; "), cls: true }; // nur Klassifikation, keine Schlagwörter
 }
 
-// ---------------------------------------------------------------------------------------------
 // Stufe 2: Hinweise
-// ---------------------------------------------------------------------------------------------
 // Titelwörter → Thema; [Muster, Thema, Gewicht]. Allgemeine Wörter zählen halb.
 const TITLE = [
   [
@@ -474,9 +459,7 @@ function stage2(b) {
   };
 }
 
-// ---------------------------------------------------------------------------------------------
 // Zusammenführen und schreiben
-// ---------------------------------------------------------------------------------------------
 const out = {},
   rows = [];
 for (const b of open) {

@@ -1,8 +1,5 @@
-// Händische Themen-Zuordnung: alle Werke, die über ihre Schlagwörter keinem Thema zugeordnet werden
-// konnten, einzeln durchgehen. Tastatur: Ziffern = Thema, letzte Ziffer = Sonstige, Enter Vorschlag übernehmen,
-// → / Leertaste überspringen, ← zurück, A „für alle Werke der Autor*in“, Z rückgängig.
-// Gespeichert wird im Dev-Server nach public/data/themen_manuell.json (POST /api/themen),
-// zusätzlich als Sicherung im Browser.
+// Arbeitsansicht #zuordnen (nur Dev-Server): Werke einzeln einem Thema zuordnen.
+// Speichert über POST /api/themen nach public/data/themen_manuell.json, zusätzlich im Browser.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./zuordnen.css";
 import { useData, updateManual } from "./data.js";
@@ -96,7 +93,7 @@ export default function Zuordnen() {
     return m;
   }, [data]);
 
-  // Warteschlange: alle Werke ohne Thema aus den Schlagwörtern (außer Gesamtwerk), nach Autor*in und Titel (feste Reihenfolge)
+  // Warteschlange: Werke ohne Thema aus den Schlagwörtern, nach Autor*in und Titel
   const queue = useMemo(() => {
     if (!data) return [];
     if (isCheck)
@@ -121,7 +118,6 @@ export default function Zuordnen() {
         .filter(({ auto, sure }) =>
           mode === "auto" ? sure : !sure && (mode === "beide" || auto === mode),
         )
-        // ohne Autor*in ans Ende, sonst nach Nachname, Vorname, Titel
         .sort(
           (x, y) =>
             !x.b.author_last - !y.b.author_last ||
@@ -148,7 +144,6 @@ export default function Zuordnen() {
     setPos(i < 0 ? 0 : i);
   }, [queue, manual, mode, isCheck, check]);
 
-  // Speichern (verzögert): Datei im Projekt + Sicherung im Browser
   const first = useRef(true);
   useEffect(() => {
     if (!manual) return;
@@ -161,7 +156,7 @@ export default function Zuordnen() {
     } catch {
       /* privat */
     }
-    updateManual(manual); // andere Ansichten sehen die Zuordnung sofort
+    updateManual(manual);
     setStatus("speichert …");
     const t = setTimeout(() => {
       fetch("/api/themen", { method: "POST", body: JSON.stringify(manual) })

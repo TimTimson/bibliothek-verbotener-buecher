@@ -1,10 +1,5 @@
-// Reichert buecher.csv (Liste der verbannten Bücher, daten.berlin.de) mit offenen Daten an:
-//   Autor*innen  → Wikidata + GND (via lobid.org): Geschlecht, Geburt/Tod (Datum, Ort, Koordinaten),
-//                  Todesursache/-art, Staatsangehörigkeit, Berufe, Kurzbiografie (de.wikipedia)
-//   Bücher       → Wikidata-Werk + Kurzbeschreibung aus de.wikipedia (falls ein Artikel existiert)
-// Alle HTTP-Antworten werden in data/cache/ gespeichert – ein erneuter Lauf ist schnell und offline-fähig.
-//
-// Aufruf: node scripts/enrich.mjs
+// Reichert buecher.csv mit offenen Daten an (Wikidata, GND, Wikipedia, Kataloge, Schwarze Listen 1933)
+// und schreibt data/*.csv und public/data/*.json. HTTP-Antworten liegen in data/cache/. Details: METHODIK.md
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -57,9 +52,7 @@ const nameKey = (s) =>
     .replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z]/g, "");
 
-// ---------------------------------------------------------------------------------------------
 // 1. Bücher laden, Autor*innen sammeln
-// ---------------------------------------------------------------------------------------------
 const raw = parseCSV(fs.readFileSync(path.join(ROOT, "buecher.csv"), "utf8"));
 const removed = [];
 // Leere Zeilen (weder Titel noch Name) und exakte Dubletten (alle Felder außer ID/Seitenzahl gleich) entfernen
@@ -151,9 +144,7 @@ for (const a of matchable) {
   a.keys = new Set(a.variants.map((v) => nameKey(v.f + v.l)));
 }
 
-// ---------------------------------------------------------------------------------------------
 // 2. Kandidaten aus Wikidata (exakter Label-/Alias-Treffer, Mensch)
-// ---------------------------------------------------------------------------------------------
 console.log("Wikidata: Namensabgleich …");
 const labelToAuthors = new Map();
 for (const a of matchable)
@@ -184,9 +175,7 @@ await pool(
   "SPARQL-Batches",
 );
 
-// ---------------------------------------------------------------------------------------------
 // 3. Kandidaten aus der GND (lobid.org), Vorzugs- und Namensvarianten
-// ---------------------------------------------------------------------------------------------
 console.log("GND (lobid): Namensabgleich …");
 const gndByAuthor = new Map();
 await pool(
@@ -224,10 +213,7 @@ await pool(
   "GND-Abfragen",
 );
 
-// ---------------------------------------------------------------------------------------------
 // 4. Personendaten aus Wikidata laden (alle Kandidaten inkl. GND→Wikidata-Verknüpfungen)
-//    Gruppierte SPARQL-Abfragen statt wbgetentities – die Entitäts-API drosselt stark (HTTP 429).
-// ---------------------------------------------------------------------------------------------
 const wdOfGnd = (m) =>
   (m.sameAs ?? [])
     .map((s) => s.id)
@@ -401,9 +387,7 @@ function deathContext(e) {
   return "Exil/Ausland";
 }
 
-// ---------------------------------------------------------------------------------------------
 // 5. Kandidaten zusammenführen und plausibilisieren
-// ---------------------------------------------------------------------------------------------
 const WRITERISH =
   /schrift|autor|dicht|journal|publizist|lyrik|roman|essay|redakt|übersetz|herausgeb|dramat|politik|histori|philosoph|theolog|wissenschaft|arzt|ärzt|sexual|pädagog|verleger|kritik|writer|poet|novelist|author|journalist/i;
 const GENDER = {
@@ -446,7 +430,6 @@ function buildCandidates(a) {
         occupations = (g.professionOrOccupation ?? []).map((o) => o.label);
       const by = yearOf(birth),
         dy = yearOf(death);
-      // Bewertung
       let score = 0,
         reject = false;
       // Ohne Erscheinungsjahr (z. B. „Sämtliche Schriften“) gilt 1933 als Bezugsjahr
@@ -552,9 +535,7 @@ for (const a of authorList) {
   });
 }
 
-// ---------------------------------------------------------------------------------------------
 // 6. Kurzbiografien aus de.wikipedia
-// ---------------------------------------------------------------------------------------------
 // Einleitungsabschnitte gebündelt (20 Artikel je Anfrage) über die MediaWiki-Action-API –
 // die REST-Einzelabrufe werden stark gedrosselt.
 const trimText = (t, max = 900) => {
@@ -612,10 +593,7 @@ const bios = await extracts(
 );
 for (const r of withWiki) r.bio = bios.get(r.dewiki_title) ?? null;
 
-// ---------------------------------------------------------------------------------------------
 // 6b. Porträts: Vorschaubild, Urheber und Lizenz von Wikimedia Commons
-//     Nur für Zuordnungen hoch/mittel. Langsam (eine Anfrage je 1,5 s), da Commons stark drosselt.
-// ---------------------------------------------------------------------------------------------
 const stripHtml = (h) =>
   (h ?? "")
     .replace(/<[^>]+>/g, " ")
@@ -672,9 +650,7 @@ await pool(
 );
 for (const r of withImg) Object.assign(r, imgInfo.get(r.image) ?? {});
 
-// ---------------------------------------------------------------------------------------------
 // 7. Werke: Wikidata-Werke der zugeordneten Autor*innen mit Buchtitel abgleichen
-// ---------------------------------------------------------------------------------------------
 console.log("Wikidata: Werke abgleichen …");
 const qidToAuthorKey = new Map(
   authorRows
@@ -750,9 +726,7 @@ for (const lang of ["de", "en"]) {
   }
 }
 
-// ---------------------------------------------------------------------------------------------
 // 7b. Personen-ID: Namensvarianten und Pseudonyme, die auf dieselbe Person zeigen, zusammenführen
-// ---------------------------------------------------------------------------------------------
 for (const r of authorRows) {
   r.person_id =
     ["hoch", "mittel"].includes(r.match_confidence) &&
@@ -798,10 +772,7 @@ fs.writeFileSync(
   toCSV(removed.sort((a, b) => a.id - b.id)),
 );
 
-// ---------------------------------------------------------------------------------------------
 // 9. Katalogdaten der Erstausgabe: DNB (Nachweis, Seitenzahl) + K10plus (Klassifikation, Schlagwörter)
-//    Nur Einzeltitel – Gesamtwerk-Verbote („Sämtliche Schriften“) sind keine einzelnen Bücher.
-// ---------------------------------------------------------------------------------------------
 const catBooks = books.filter((b) => b.ban_scope !== "Gesamtwerk" && b.title);
 const lastNamesOf = (b) => {
   const a = authorByKey.get(b.author_key);
@@ -893,9 +864,7 @@ for (const b of catBooks) {
     );
 }
 
-// ---------------------------------------------------------------------------------------------
 // 10. Schwarze Listen 1933 (Grundlage der Bücherverbrennungen) abgleichen
-// ---------------------------------------------------------------------------------------------
 console.log("Schwarze Listen 1933 abgleichen …");
 const burnEntries = await loadBurnLists();
 const burnQid = await resolveQids(
@@ -1008,9 +977,7 @@ fs.writeFileSync(
   toCSV(burnLog),
 );
 
-// ---------------------------------------------------------------------------------------------
 // 11. Verlagsorte bereinigen und geokodieren (Karte)
-// ---------------------------------------------------------------------------------------------
 for (const b of books)
   b.place_clean = cleanPlace(b.firsteditionpublicationplace);
 console.log("Verlagsorte geokodieren …");
@@ -1018,9 +985,7 @@ const placeGeo = await geocodePlaces([
   ...new Set(books.map((b) => b.place_clean).filter(Boolean)),
 ]);
 
-// ---------------------------------------------------------------------------------------------
 // 8. Ausgabe
-// ---------------------------------------------------------------------------------------------
 const bookRows = books.map((b) => {
   const a = authorByKey.get(b.author_key);
   return {
@@ -1084,7 +1049,6 @@ fs.writeFileSync(
   JSON.stringify(authorRows),
 );
 
-// Kurzer Bericht
 const cnt = (f) => authorRows.filter(f).length;
 console.log(`
 Autor*innen gesamt:          ${authorRows.length}

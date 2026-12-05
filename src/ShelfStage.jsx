@@ -1,10 +1,5 @@
-// Bücherregal als steuerbare Bühne (Scrollytelling und freie Erkundung).
-// Alle Einträge als Bücher im DIN-A-Format (1 : √2), fortlaufend aufgestellt; zwischen Gruppen ein Trenner mit Beschriftung.
-// Zwei Modi mit identischem Regalplan (gleiche Zeilen und Positionen, nur anders skaliert):
-//   Gesamtübersicht – das ganze Regal passt auf die Bühne (Canvas)
-//   Nahansicht      – Ausschnitt mit Covern (Autor*in, Titel, Porträt als Duplex, Jahr, Verlagsort; Schrift Jost)
-// Die Bühne folgt einem Ziel { groupBy, colored, mode, focusId | point, fx, nonce } und animiert dorthin:
-// Umsortieren/Einfärben gleiten im Canvas, Wechsel zwischen den Modi ist ein Zoom auf die Zielstelle.
+// Bücherregal: Gesamtübersicht (Canvas) und Nahansicht (DOM) mit identischem Regalplan, nur anders skaliert.
+// Die Bühne folgt einem Ziel { groupBy, colored, mode, focusId | point, … } und animiert dorthin.
 import {
   memo,
   useCallback,
@@ -23,9 +18,8 @@ export const nf = new Intl.NumberFormat("de-DE");
 const DIN = Math.SQRT2,
   GAP = 0.12,
   DIV = 1,
-  ROWGAP = 0.12; // Trenner belegt einen Buchplatz → gerade rechte Kante
+  ROWGAP = 0.12;
 const OV = { top: 16, lab: 15, bottom: 16 }; // Gesamtübersicht: Rand oben (für die erste Beschriftung), Beschriftungshöhe, Rand unten (px)
-// Seitenrand der Gesamtübersicht (die Bühne selbst reicht bis an den Bildschirmrand, die Nahansicht ist randlos)
 const sideFor = (W) => (W < 700 ? 10 : 24);
 export const NEAR = { top: 34, lab: 26, pad: 40, n: 5, base: 200 }; // Nahansicht: Rand oben, Beschriftung, Rand, sichtbare Bücher, Cover-Grundgröße
 // Nahansicht: px je Einheit so, dass etwa NEAR.n Bücher (mit Abstand) in die Breite passen; Cover-Inhalt skaliert mit (--k)
@@ -38,7 +32,6 @@ const ZOOM_MS = 900,
   OUT_MS = 650,
   TWEEN_MS = 900;
 
-/** Regal-Abfolge (Trenner + Bücher) für eine Gruppierung */
 export const makeSeq = (B, groupBy) =>
   GROUPINGS[groupBy][1](B)
     .filter((g) => g.books.length)
@@ -128,7 +121,6 @@ function drawShelf(ctx, seq, L, s, top, lab, colors, fillOf, dim, font) {
     ctx.fillRect(p.x * s, top + p.row * rh, s, h);
   });
   ctx.globalAlpha = 1;
-  // Trenner + Beschriftung (über die Zeile darüber, auf halbtransparentem Grund)
   let lastEnd = { row: -1, x: -Infinity };
   seq.forEach((it, i) => {
     if (!it.divider) return;
@@ -169,9 +161,7 @@ function setupCanvas(cv, W, H) {
   return ctx;
 }
 
-// ---------------------------------------------------------------------------------------------
-// Gesamtübersicht (Canvas). Neue Anordnung/Farbe/Abblendung gleitet vom vorigen Zustand dorthin.
-// ---------------------------------------------------------------------------------------------
+// Gesamtübersicht (Canvas)
 const Overview = memo(function Overview({
   seq,
   L,
@@ -247,7 +237,6 @@ const Overview = memo(function Overview({
     return () => cancelAnimationFrame(raf.current);
   }, [seq, L, colors, colored, dim, stage, rh]);
 
-  // Rahmen = Ausschnitt, den die Nahansicht zeigt
   const boxW = (stage.W / stage.S) * L.s,
     boxH = (stage.H / rowPx(stage.S)) * rh;
   const onMove = (e) => {
@@ -321,9 +310,7 @@ const Overview = memo(function Overview({
   );
 });
 
-// ---------------------------------------------------------------------------------------------
 // Nahansicht
-// ---------------------------------------------------------------------------------------------
 // Duplex-Porträts: Graustufen des Fotos → Verlauf von der dunklen zur hellen Cover-Farbe (Hintergrund/Schrift)
 function DuotoneDefs({ colors }) {
   return (
@@ -364,8 +351,7 @@ function DuotoneDefs({ colors }) {
   );
 }
 
-// Papier-Texturen (public/img), multipliziert über das Cover: Bücher der Schwarzen Listen 1933 bekommen
-// zufällig (aber je Buch fest) eine der beiden Brand-Texturen, alle übrigen die Standard-Textur.
+// Papier-Texturen: Bücher der Schwarzen Listen 1933 bekommen je Buch fest eine der Brand-Texturen
 const IMG = import.meta.env.BASE_URL + "img/";
 const TEX_BURNED = ["burned.jpg", "burned-1.jpg"],
   TEX_STD = "standard.jpg";
@@ -380,7 +366,6 @@ export const textureOf = (b) =>
 
 /** Hat das Buch eine Rückseite? (Werktext, Kurzbiografie oder Geburts-/Sterbeort der Autor*in) */
 
-/** Inhalt der Vorderseite (auch für das aufgeklappte Buch) */
 export function CoverFace({ b }) {
   const who = [b.author_first, b.author_last].filter(Boolean).join(" ");
   const img = b.a?.image_thumb;
@@ -500,14 +485,14 @@ function Near({
   useEffect(() => {
     if (!interactive) return;
     const on = (e) => {
-      if (e.key === "Escape" && !document.querySelector(".book-card, .flip")) {
+      if (e.key === "Escape" && !document.querySelector(".flip")) {
         document.activeElement?.blur?.();
         onOverview();
         return;
       }
       if (
         document.querySelector(".flip") ||
-        e.target.closest?.("input, select, textarea, .book-card")
+        e.target.closest?.("input, select, textarea")
       )
         return;
       const f = e.shiftKey ? 0.9 : 0.45;
@@ -526,7 +511,6 @@ function Near({
     return () => window.removeEventListener("keydown", on);
   }, [interactive, move, stage, rh, onOverview]);
 
-  // Scrollen / Trackpad verschiebt das Regal
   useEffect(() => {
     if (!interactive) return;
     const el = box.current;
@@ -573,7 +557,6 @@ function Near({
     if (d && !d.moved && d.id) onOpen?.(Number(d.id), d.rect);
   };
 
-  // sichtbare Zeilen und Einträge (mit Rand, damit beim Gleiten nichts fehlt)
   const r0 = Math.max(0, Math.floor((view.y - NEAR.top) / rh) - 1),
     r1 = Math.min(
       L.nRows - 1,
@@ -614,7 +597,7 @@ function Near({
               {hits != null ? ` · ${nf.format(hits)} sichtbar` : ""}
             </span>
             <span className="sep-name">{it.group.label}</span>
-            {/* Pfeil (Material Symbols »arrow_forward«), viewBox genau auf die Pfeilform zugeschnitten → Höhe = Versalhöhe */}
+            {/* Pfeil: viewBox auf die Pfeilform zugeschnitten → Höhe = Versalhöhe */}
             <svg className="sep-arrow" viewBox="4 4 16 16" aria-hidden="true">
               <path d="M16.175 13H4v-2h12.175l-5.6-5.6L12 4l8 8-8 8-1.425-1.4z" />
             </svg>
@@ -640,7 +623,6 @@ function Near({
     });
   }
 
-  // Übersichtskarte (Ecke): ganzes Regal verkleinert + Rahmen des sichtbaren Ausschnitts
   const m = Math.min(
     Math.min(MINI_W, stage.W * 0.42) / totalW,
     MINI_HMAX / totalH,
@@ -754,9 +736,7 @@ function Near({
   );
 }
 
-// ---------------------------------------------------------------------------------------------
-// Bühne: folgt dem Ziel mit Animationen
-// ---------------------------------------------------------------------------------------------
+// Bühne
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const frames = () =>
   new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -828,7 +808,6 @@ export function ShelfStage({
     return () => ro.disconnect();
   }, []);
 
-  // Regalplan je Gruppierung (für die aktuelle Bühnengröße)
   const plans = useMemo(() => new Map(), [B, stage]); // eslint-disable-line react-hooks/exhaustive-deps
   const planFor = useCallback(
     (g) => {
@@ -858,9 +837,8 @@ export function ShelfStage({
         ux = t.point.ux;
         rowf = t.point.rowf;
       }
-      // Ziel mittig im freien Bereich (avoidLeft/avoidBottom = px, die Textkarten verdecken)
+      // Ziel mittig im freien Bereich; höchstens 60 % (links) bzw. 75 % (unten) aussparen
       const rh = rowPx(stage.S);
-      // höchstens 60 % (links) bzw. 75 % (unten) der Bühne aussparen, damit das Ziel nicht an den Rand rutscht
       const cx = t.avoidLeft
         ? (Math.min(t.avoidLeft, stage.W * 0.6) + stage.W) / 2
         : stage.W * (t.fx ?? 0.5);
@@ -903,7 +881,6 @@ export function ShelfStage({
         ? JSON.stringify([t.groupBy, t.focusId, t.point, t.fx, t.nonce])
         : null;
     (async () => {
-      // abgebrochene Animation: auf einen stabilen Zustand setzen
       setLayers(
         c.mode === "near"
           ? { ov: { opacity: 0 }, near: { opacity: 1 } }

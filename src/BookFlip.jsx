@@ -1,8 +1,5 @@
-// Aufgeklapptes Buch: Klick auf ein Cover in der Nahansicht hebt das Buch aus dem Regal, vergrößert es zur
-// Bildmitte und dreht es auf die Rückseite. Rückseite (nur Jost): Text zur Autor*in und/oder zum Werk und eine
-// Karte mit Geburts-, Sterbe- und Erscheinungsort. Ohne Biografie ein Satz aus Namen, Jahren und Orten. Farben wie die Vorderseite.
-// Technik: Das Buch steht in Endgröße in der Mitte und wird per transform auf die Lage des Covers im Regal
-// verkleinert (FLIP); die Vorderseite ist dadurch pixelgleich mit dem Cover im Regal.
+// Aufgeklapptes Buch: hebt das Cover aus dem Regal und dreht es auf die Rückseite (Text und Karte).
+// Technik: FLIP – das Buch steht in Endgröße in der Mitte und wird per transform auf das Cover im Regal verkleinert.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { geoMercator, geoPath } from "d3";
 import { mesh, merge } from "topojson-client";
@@ -17,7 +14,6 @@ const LAND = merge(countries110, countries110.objects.countries.geometries);
 const DIN = Math.SQRT2;
 const MS = 620;
 
-/** Zielgröße des aufgeklappten Buchs */
 function targetRect() {
   const vw = window.innerWidth,
     vh = window.innerHeight;
@@ -26,12 +22,8 @@ function targetRect() {
   return { left: (vw - w) / 2, top: (vh - h) / 2, w, h };
 }
 
-// ---------------------------------------------------------------------------------------------
-// Karte: Geburts-, Sterbe- und Erscheinungsort (ohne Beschriftung), Ausschnitt passt sich den Orten an
-// (nicht zu nah: Nachbarländer bleiben erkennbar). Auch ohne Orte der Autor*in, sobald der Erscheinungsort bekannt ist.
-// ---------------------------------------------------------------------------------------------
-// Symbole: public/img/birth.svg, death.svg, book.svg – als Alpha-Maske über einer Fläche in Hintergrundfarbe,
-// damit sie die Farbe des Covers annehmen
+// Karte: Geburts-, Sterbe- und Erscheinungsort; Ausschnitt passt sich den Orten an
+// Symbole als Alpha-Maske, damit sie die Cover-Farbe annehmen
 const ICON = import.meta.env.BASE_URL + "img/";
 const placesOf = (a) =>
   !a
@@ -70,7 +62,7 @@ function PlacesMap({ a, b }) {
   const pts = [...placesOf(a), pubOf(b)].filter(Boolean);
   const W = 320,
     H = 189,
-    R = 7.5; // 10 % flacher als früher (210), damit mehr Text Platz hat
+    R = 7.5;
   const geo = useMemo(() => {
     if (!pts.length) return null;
     const lons = pts.map((p) => p.lon),
@@ -218,9 +210,7 @@ function PlacesMap({ a, b }) {
   );
 }
 
-// ---------------------------------------------------------------------------------------------
 // Rückseite
-// ---------------------------------------------------------------------------------------------
 /** „[Name] wurde [Jahr] in [Ort] geboren und verstarb [Jahr] in [Ort].“ – nur mit den bekannten Teilen */
 function lifeSentence(a, fallbackName) {
   const name = a.name_label ?? fallbackName;
@@ -257,7 +247,6 @@ const SUBJECT =
 function withPronoun(bio, gender) {
   const p = gender === "männlich" ? "Er" : gender === "weiblich" ? "Sie" : null;
   const m = p && bio.match(SUBJECT);
-  // Satzende im Subjekt? Abkürzungen („geb.“, „bzw.“, „verh.“ …) zählen nicht
   const subj =
     m &&
     m[1].replace(/\b(geb|bzw|verh|wiss|eigtl|gest|gen|evtl|ca|Dr|Prof)\./g, "");
@@ -270,7 +259,6 @@ function withPronoun(bio, gender) {
 function workSentence(b, rich = false) {
   const it = (t) => (rich ? <i>{t}</i> : t);
   if (b.ban_scope === "Gesamtwerk" || !b.title) return null;
-  // Verlagsnamen sind ausgeschrieben (scripts/publishers.mjs), immer als „beim Verlag …“
   const name = (b.publisher ?? "").trim();
   const pub = name ? ["beim Verlag ", it(name)] : "";
   const place = b.place_name ?? b.place;
@@ -337,11 +325,9 @@ function Back({ b }) {
   }, [keep]);
   const bioText = bioS.slice(0, keep.bio).join(" ");
   const descText = descS.slice(0, keep.desc).join(" ");
-  // Lebensdaten immer vorweg, die Wikipedia-Einleitung (falls vorhanden) mit „Er“/„Sie“ danach
   const author =
     a && [lifeSentence(a, name), bioText].filter(Boolean).join(" ");
   const work = !b.description && workSentence(b, true);
-  // ohne jede Angabe: wenigstens sagen, was verboten wurde
   const fallback =
     !work &&
     !author &&
@@ -396,9 +382,7 @@ function Back({ b }) {
   );
 }
 
-// ---------------------------------------------------------------------------------------------
 // Aufklappen / Zuklappen
-// ---------------------------------------------------------------------------------------------
 /** close = true: von außen zuklappen (z. B. Scrollytelling ist zum nächsten Schritt weitergegangen) */
 export function BookFlip({
   b,
