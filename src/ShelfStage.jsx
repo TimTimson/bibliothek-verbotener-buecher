@@ -1,5 +1,6 @@
 // Bücherregal: Gesamtübersicht (Canvas) und Nahansicht (DOM) mit identischem Regalplan, nur anders skaliert.
 // Die Bühne folgt einem Ziel { groupBy, colored, mode, focusId | point, … } und animiert dorthin.
+import { dur } from "./motion.js";
 import {
   memo,
   useCallback,
@@ -28,9 +29,11 @@ const nearS = (W) =>
 const rowPx = (s) => s * (DIN + ROWGAP);
 const MINI_W = 260,
   MINI_HMAX = 180;
-const ZOOM_MS = 900,
-  OUT_MS = 650,
-  TWEEN_MS = 900;
+// Nahansicht per Tastatur geöffnet → danach Fokus auf das erste sichtbare Buch
+let kbdZoom = false;
+const ZOOM_MS = dur(900),
+  OUT_MS = dur(650),
+  TWEEN_MS = dur(900);
 
 export const makeSeq = (B, groupBy) =>
   GROUPINGS[groupBy][1](B)
@@ -272,8 +275,15 @@ const Overview = memo(function Overview({
             (e.clientY - r.top - OV.top) / rh,
           );
         }}
-        role="img"
-        aria-label={`Bücherregal mit ${nf.format(seq.filter((it) => !it.divider).length)} Einträgen${interactive ? ". Klick öffnet die Nahansicht an dieser Stelle." : ""}`}
+        tabIndex={interactive ? 0 : undefined}
+        onKeyDown={(e) => {
+          if (!interactive || (e.key !== "Enter" && e.key !== " ")) return;
+          e.preventDefault();
+          kbdZoom = true;
+          onPick?.(0, 0.5);
+        }}
+        role={interactive ? "button" : "img"}
+        aria-label={`Bücherregal mit ${nf.format(seq.filter((it) => !it.divider).length)} Einträgen${interactive ? ". Öffnet die Nahansicht; dort mit Tab von Buch zu Buch, Enter dreht ein Buch um." : ""}`}
       />
       {hover && (
         <div
@@ -364,8 +374,6 @@ const hash = (n) => {
 export const textureOf = (b) =>
   IMG + (onBurnList(b) ? TEX_BURNED[hash(b.id) % TEX_BURNED.length] : TEX_STD);
 
-/** Hat das Buch eine Rückseite? (Werktext, Kurzbiografie oder Geburts-/Sterbeort der Autor*in) */
-
 export function CoverFace({ b }) {
   const who = [b.author_first, b.author_last].filter(Boolean).join(" ");
   const img = b.a?.image_thumb;
@@ -414,6 +422,13 @@ const Cover = memo(function Cover({
     <div
       className={`cover${b.a?.image_thumb ? " has-img" : ""}${dim ? " dim" : ""}${hit ? " hit" : ""}${open ? " lifted" : ""}${clickable ? " clickable" : ""}`}
       data-id={b.id}
+      {...(clickable && !dim
+        ? {
+            tabIndex: 0,
+            role: "button",
+            "aria-label": `${[b.author_first, b.author_last].filter(Boolean).join(" ") || "ohne Autor*in"}: ${b.title}${b.pub_year ? ` (${b.pub_year})` : ""}. Rückseite öffnen`,
+          }
+        : {})}
       style={{
         left: x,
         top: y,
@@ -480,6 +495,27 @@ function Near({
     },
     [clamp, setView, setAnim],
   );
+
+  useEffect(() => {
+    if (!interactive || !kbdZoom) return;
+    kbdZoom = false;
+    const t = setTimeout(() => {
+      const o = box.current?.getBoundingClientRect();
+      const el =
+        o &&
+        [...box.current.querySelectorAll(".cover[tabindex]")].find((c) => {
+          const r = c.getBoundingClientRect();
+          return (
+            r.left >= o.left &&
+            r.right <= o.right &&
+            r.top >= o.top &&
+            r.bottom <= o.bottom
+          );
+        });
+      el?.focus({ preventScroll: true });
+    }, 50);
+    return () => clearTimeout(t);
+  }, [interactive]);
 
   // Pfeiltasten (mit Umschalt: ganze Bildschirmbreite), Esc zurück zur Gesamtübersicht
   useEffect(() => {
@@ -668,6 +704,34 @@ function Near({
         onPointerMove={onPMove}
         onPointerUp={onUp}
         onPointerCancel={onUp}
+        onKeyDown={(e) => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          const el = e.target.closest?.(".cover.clickable");
+          if (!el) return;
+          e.preventDefault();
+          onOpen?.(Number(el.dataset.id), el.getBoundingClientRect());
+        }}
+        onFocus={(e) => {
+          // per Tab erreichtes Cover ins Bild holen (der Browser würde sonst den Container verschieben)
+          const el = e.target;
+          if (!interactive || !el.matches?.(".cover:focus-visible")) return;
+          box.current.scrollLeft = box.current.scrollTop = 0;
+          const r = el.getBoundingClientRect(),
+            o = box.current.getBoundingClientRect();
+          const dx =
+            r.left < o.left
+              ? r.left - o.left - 24
+              : r.right > o.right
+                ? r.right - o.right + 24
+                : 0;
+          const dy =
+            r.top < o.top
+              ? r.top - o.top - 24
+              : r.bottom > o.bottom
+                ? r.bottom - o.bottom + 24
+                : 0;
+          if (dx || dy) move(dx, dy, true);
+        }}
         onClick={
           interactive
             ? undefined
@@ -897,7 +961,7 @@ export function ShelfStage({
         const a = c.view,
           b = viewFor(t, t.groupBy);
         const dist = Math.hypot(b.x - a.x, b.y - a.y);
-        const D = Math.min(1800, 500 + dist * 0.12);
+        const D = dur(Math.min(1800, 500 + dist * 0.12));
         setAnim(false);
         const t0 = performance.now();
         await new Promise((done) => {
@@ -925,7 +989,7 @@ export function ShelfStage({
           ov: { opacity: 0 },
           near: { opacity: 0, transition: "opacity 160ms ease" },
         });
-        await sleep(170);
+        await sleep(dur(170));
         if (!alive()) return;
         setAnim(false);
         setView(viewFor(t, t.groupBy));
@@ -970,7 +1034,7 @@ export function ShelfStage({
         c.groupBy = t.groupBy;
         c.colored = t.colored;
         setShown({ groupBy: t.groupBy, colored: t.colored });
-        await sleep(t.mode === "near" ? TWEEN_MS + 150 : 0);
+        await sleep(t.mode === "near" ? dur(TWEEN_MS + 150) : 0);
         if (!alive()) return;
       }
       if (t.mode === "near") {

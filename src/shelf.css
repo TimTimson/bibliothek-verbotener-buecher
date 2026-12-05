@@ -195,7 +195,9 @@
 .cover.dim {
   opacity: 0.15;
 }
-.cover.hit {
+.cover.hit,
+.cover:focus-visible,
+.ov canvas:focus-visible {
   outline: 3px solid var(--text-primary);
   outline-offset: 3px;
 }
@@ -1207,4 +1209,17 @@ sup.fn a:hover {
   color: var(--text-secondary);
   text-decoration: underline;
   cursor: pointer;
+}
+
+/* Systemeinstellung „Bewegung reduzieren“ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
 }

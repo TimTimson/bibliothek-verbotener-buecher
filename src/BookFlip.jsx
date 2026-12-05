@@ -1,18 +1,21 @@
 // Aufgeklapptes Buch: hebt das Cover aus dem Regal und dreht es auf die Rückseite (Text und Karte).
 // Technik: FLIP – das Buch steht in Endgröße in der Mitte und wird per transform auf das Cover im Regal verkleinert.
+import { dur } from "./motion.js";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { geoMercator, geoPath } from "d3";
 import { mesh, merge } from "topojson-client";
 import countries110 from "world-atlas/countries-110m.json";
 import { CoverFace, textureOf, NEAR } from "./ShelfStage.jsx";
 import { cityOf } from "./places.js";
+import { ALL_CLUSTERS } from "./clusters.js";
+import { onBurnList } from "./groupings.js";
 
 // Ländergrenzen und Küsten als Linien (Natural Earth 1:110m)
 const BORDERS = mesh(countries110, countries110.objects.countries);
 // Landfläche (alle Länder verschmolzen): wird in Cover-Farbe gefüllt, der Rest der Karte ist Meer
 const LAND = merge(countries110, countries110.objects.countries.geometries);
 const DIN = Math.SQRT2;
-const MS = 620;
+const MS = dur(620);
 
 function targetRect() {
   const vw = window.innerWidth,
@@ -394,6 +397,12 @@ export function BookFlip({
   const [phase, setPhase] = useState("start"); // start → open → closing
   const [T] = useState(targetRect);
   const closeBtn = useRef(null);
+  const dialog = useRef(null);
+  // Fokus nach dem Schließen dorthin zurück, wo er vorher war (z. B. das Cover)
+  useEffect(() => {
+    const opener = document.activeElement;
+    return () => opener?.focus?.({ preventScroll: true });
+  }, []);
   // Transform, die das Buch in Endgröße auf die Lage des Covers im Regal bringt
   const fromT = rect
     ? `translate(${rect.left - T.left}px, ${rect.top - T.top}px) scale(${rect.width / T.w})`
@@ -420,6 +429,15 @@ export function BookFlip({
       if (e.key === "Escape") {
         e.stopPropagation();
         close();
+      } else if (e.key === "Tab" && dialog.current) {
+        // Fokus im Dialog halten
+        const f = [...dialog.current.querySelectorAll("button, a[href]")];
+        const i = f.indexOf(document.activeElement);
+        const n = e.shiftKey ? i - 1 : i + 1;
+        if (i < 0 || n < 0 || n >= f.length) {
+          e.preventDefault();
+          f[(n + f.length) % f.length]?.focus({ preventScroll: true });
+        }
       }
     };
     window.addEventListener("keydown", on, true);
@@ -437,6 +455,7 @@ export function BookFlip({
       aria-label={`${b.title} – Rückseite`}
     >
       <div
+        ref={dialog}
         className="flip"
         onClick={(e) => e.stopPropagation()}
         style={{
@@ -463,6 +482,7 @@ export function BookFlip({
           style={{ transform: open ? "rotateY(180deg)" : "none" }}
         >
           <div
+            aria-hidden={open}
             className={`flip-face front cover${b.a?.image_thumb ? " has-img" : ""}`}
             style={{ background: fill, color: ink, "--k": T.w / NEAR.base }}
           >
@@ -477,6 +497,12 @@ export function BookFlip({
               "--k": T.w / NEAR.base,
             }}
           >
+            <p className="sr-only">
+              Thema: {ALL_CLUSTERS.find(([k]) => k === b.cl)?.[1] ?? "Sonstige"}
+              {onBurnList(b)
+                ? ". Stand 1933 auf den Schwarzen Listen zur Bücherverbrennung."
+                : "."}
+            </p>
             <Back b={b} />
             <span
               className="cv-tex"
