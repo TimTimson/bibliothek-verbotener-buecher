@@ -1,0 +1,212 @@
+/* Arbeitsansicht #zuordnen (nur im Dev-Server, siehe src/main.jsx) */
+.sortby {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.empty {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.assign {
+  padding: 24px;
+  margin: 0 24px;
+  border-top: 1px solid var(--text-primary);
+}
+.assign-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.assign-head h2 {
+  margin: 8px 0 10px;
+  font-size: 22px;
+}
+.progress {
+  width: min(420px, 80vw);
+  height: 6px;
+  background: var(--band);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--text-primary);
+  transition: width 0.2s;
+}
+.muted {
+  color: var(--text-secondary);
+}
+.small {
+  font-size: 12.5px;
+}
+.assign-opts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: 420px;
+  text-align: right;
+}
+.assign-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 28px;
+  align-items: start;
+}
+.assign-card {
+  border: 1px solid var(--text-primary);
+  padding: 20px 24px;
+  background: var(--surface-1);
+}
+.assign-card h3 {
+  font-size: 24px;
+  margin: 6px 0 6px;
+  line-height: 1.25;
+}
+.assign-author {
+  margin: 0 0 14px;
+}
+.assign-card dl {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 6px 12px;
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+.assign-card dt {
+  color: var(--text-secondary);
+}
+.assign-card dd {
+  margin: 0;
+}
+.assign-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 70ch;
+}
+.assign-links a {
+  color: var(--text-primary);
+}
+.assign-choices {
+  display: grid;
+  gap: 6px;
+  position: sticky;
+  top: 64px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-primary);
+}
+.choice:hover {
+  border-color: var(--text-primary);
+}
+.choice.sugg {
+  border: 2px solid var(--text-primary);
+  padding: 7px 9px;
+}
+.choice.on {
+  background: var(--band);
+}
+.choice .swatch {
+  width: 10px;
+  height: 14px;
+  border: 1.5px solid;
+  flex: none;
+}
+kbd {
+  font:
+    11px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-secondary);
+  background: var(--surface-1);
+}
+.assign-nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.assign-nav button {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 10px;
+  cursor: pointer;
+  border: 1px solid var(--text-primary);
+  background: var(--surface-1);
+  color: var(--text-primary);
+}
+.assign-nav button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.assign-next {
+  grid-column: 1 / -1;
+}
+.assign-next h4 {
+  margin: 8px 0;
+  font-size: 14px;
+}
+.assign-next ol {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+.assign-next .linkbtn {
+  text-decoration: none;
+  text-align: left;
+}
+.assign-next .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.assign-choices .check {
+  font-size: 13px;
+  color: var(--text-secondary);
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: 6px;
+}
+@media (max-width: 900px) {
+  .assign {
+    margin: 0;
+    padding: 16px;
+  }
+  .assign-main {
+    grid-template-columns: 1fr;
+  }
+  .assign-choices {
+    position: static;
+  }
+  .assign-opts {
+    align-items: flex-start;
+    text-align: left;
+  }
+}

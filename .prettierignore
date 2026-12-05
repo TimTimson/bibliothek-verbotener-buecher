@@ -1,0 +1,7 @@
+dist
+node_modules
+data
+working
+public/data
+package-lock.json
+*.csv

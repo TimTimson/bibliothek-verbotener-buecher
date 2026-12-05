@@ -1,3 +1,4 @@
+/* Grundlagen: Farben, Schriftgrößen und Abstände als CSS-Variablen (hell/dunkel), Basis-Typografie */
 :root {
   color-scheme: light;
   /* Themenfarben (Buchcover) + Schriftfarbe darauf; in hell und dunkel gleich (Gegenstände, keine Datenreihe) */
@@ -86,27 +87,18 @@ body {
   background: var(--page);
   color: var(--text-primary);
   /* Einzige Schrift: Jost Medium (500) in verschiedenen Größen; Icons: Material Symbols */
-  --ui: 'Jost', system-ui, sans-serif;
-  font: 500 var(--fs-text)/var(--lh-text) 'Jost', system-ui, sans-serif;
+  --ui: "Jost", system-ui, sans-serif;
+  font:
+    500 var(--fs-text)/var(--lh-text) "Jost",
+    system-ui,
+    sans-serif;
 }
 .loading {
   padding: 40px;
   color: var(--text-secondary);
 }
-.page {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 32px 24px 64px;
-}
 header {
   margin-bottom: 24px;
-}
-.kicker {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 h1 {
   margin: 4px 0 8px;
@@ -116,17 +108,6 @@ h1 {
 .lede {
   margin: 0;
   max-width: 760px;
-  color: var(--text-secondary);
-}
-.controls {
-  margin-top: 16px;
-  display: flex;
-  gap: 16px;
-}
-.controls label {
-  display: flex;
-  gap: 8px;
-  align-items: center;
   color: var(--text-secondary);
 }
 select,
@@ -142,30 +123,11 @@ select,
   min-width: 260px;
 }
 
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-bottom: 16px;
-}
-.tile,
 .card {
   background: var(--surface-1);
   border: 1px solid var(--border);
   border-radius: 3px;
   padding: 16px 20px;
-}
-.tile-label {
-  color: var(--text-secondary);
-}
-.tile-value {
-  font-size: 32px;
-  font-weight: 500;
-  margin: 4px 0;
-}
-.tile-sub {
-  color: var(--text-secondary);
-  font-size: 12px;
 }
 
 .card {
@@ -178,100 +140,15 @@ select,
   font-weight: 500;
   color: var(--text-secondary);
 }
-.grid3.inner,
-.grid2.inner {
-  margin: 12px 0 0;
-  gap: 32px;
-}
 .card h2 {
   margin: 0;
   font-size: 16px;
   font-weight: 500;
 }
-.sub {
-  margin: 2px 0 12px;
-  color: var(--text-secondary);
-  font-size: 13px;
-}
-.card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.toggle {
-  color: var(--text-secondary);
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-.grid2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-.grid3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.grid2 > .card,
-.grid3 > .card {
-  margin-bottom: 0;
-}
-.grid2,
-.grid3 {
-  margin-bottom: 16px;
-}
-
-.chart {
-  position: relative;
-  width: 100%;
-}
-.chart svg {
-  display: block;
-  overflow: visible;
-}
-.grid {
-  stroke: var(--grid);
-  stroke-width: 1;
-}
-.axis {
-  stroke: var(--axis);
-  stroke-width: 1;
-}
 .tick {
   fill: var(--text-secondary);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
-}
-.dlabel {
-  fill: var(--text-primary);
-  font-size: 12px;
-}
-.leader {
-  stroke: var(--axis);
-}
-.crosshair {
-  stroke: var(--axis);
-  stroke-width: 1;
-}
-.ring {
-  stroke: var(--surface-1);
-  stroke-width: 2;
-}
-.band {
-  fill: var(--band);
-}
-
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  color: var(--text-secondary);
-  font-size: 12px;
-  margin: 8px 0;
 }
 .key {
   display: inline-block;
@@ -280,108 +157,6 @@ select,
   border-radius: 3px;
   margin-right: 6px;
   vertical-align: -1px;
-}
-.key.line {
-  height: 3px;
-  width: 14px;
-  border-radius: 2px;
-  vertical-align: 3px;
-}
-
-.tip {
-  position: absolute;
-  pointer-events: none;
-  z-index: 10;
-  min-width: 140px;
-  max-width: 240px;
-  background: var(--surface-1);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-  padding: 8px 10px;
-  font-size: 12px;
-}
-.tip-title {
-  font-weight: 500;
-  margin-bottom: 4px;
-}
-.tip-row {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--text-secondary);
-}
-.tip-row b {
-  margin-left: auto;
-  color: var(--text-primary);
-  font-weight: 500;
-  padding-left: 12px;
-}
-.tip-sub {
-  color: var(--text-secondary);
-  margin-top: 4px;
-}
-
-.segwrap {
-  position: relative;
-}
-.segbar {
-  display: flex;
-  gap: 2px;
-  height: 28px;
-}
-.seg {
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  padding-left: 8px;
-  font-size: 12px;
-  font-weight: 500;
-  min-width: 2px;
-  cursor: default;
-}
-
-.barlist {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.barrow {
-  display: grid;
-  grid-template-columns: minmax(90px, 38%) 1fr;
-  gap: 8px;
-  align-items: center;
-  padding: 2px 0;
-}
-.barrow:hover .barlabel {
-  color: var(--text-primary);
-}
-.barlabel {
-  color: var(--text-secondary);
-  font-size: 12px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.bartrack {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.bar {
-  height: 14px;
-  border-radius: 0 4px 4px 0;
-  min-width: 2px;
-}
-.barval {
-  font-size: 11px;
-  color: var(--text-secondary);
-  font-variant-numeric: tabular-nums;
-}
-
-.table-wrap {
-  overflow-x: auto;
 }
 table {
   width: 100%;
@@ -404,13 +179,6 @@ td.t {
   font-weight: 500;
   min-width: 160px;
 }
-td.num {
-  font-variant-numeric: tabular-nums;
-}
-td.life {
-  min-width: 160px;
-  color: var(--text-secondary);
-}
 td.desc {
   min-width: 320px;
   color: var(--text-secondary);
@@ -428,66 +196,51 @@ footer {
   max-width: 860px;
 }
 
-@media (max-width: 900px) {
-  .tiles {
-    grid-template-columns: 1fr 1fr;
-  }
-  .grid2,
-  .grid3 {
-    grid-template-columns: 1fr;
-  }
-  .page {
-    padding: 20px 16px 48px;
-  }
-}
-
 /* Porträts in der Titeltabelle */
 td.author {
   min-width: 200px;
 }
-.author-cell {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-}
-.portrait {
-  width: 44px;
-  height: 56px;
-  object-fit: cover;
-  object-position: center 20%;
-  border-radius: 4px;
-  background: var(--grid);
-  flex: none;
-}
-.credit {
-  margin-top: 4px;
-  font-size: 10.5px;
-  line-height: 1.35;
-  color: var(--text-secondary);
-  max-width: 200px;
-  overflow-wrap: anywhere;
-}
-.credit a {
-  color: inherit;
-}
-.badge {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 0 6px;
-  border-radius: 4px;
-  font-size: 10.5px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  border: 1px solid var(--border);
-  vertical-align: 1px;
-  white-space: nowrap;
-}
 
 /* Einheitlich Jost Medium: auch Überschriften, fett ausgezeichnete Texte und Formularelemente.
    Werktitel, Verlage u. ä. stehen in <i>…</i> und erscheinen im Kursivschnitt (Jost Medium Italic). */
-h1, h2, h3, h4, b, strong, th, button, select, input, textarea { font-family: inherit; font-weight: 500; font-style: normal; }
-em, i { font-family: inherit; font-weight: 500; font-style: italic; }
+h1,
+h2,
+h3,
+h4,
+b,
+strong,
+th,
+button,
+select,
+input,
+textarea {
+  font-family: inherit;
+  font-weight: 500;
+  font-style: normal;
+}
+em,
+i {
+  font-family: inherit;
+  font-weight: 500;
+  font-style: italic;
+}
 /* Material Symbols (Icons) */
-.ms { font-family: 'Material Symbols Outlined'; font-weight: 400; font-style: normal; font-size: 20px; line-height: 1; letter-spacing: normal;
-  text-transform: none; white-space: nowrap; direction: ltr; display: inline-block; -webkit-font-smoothing: antialiased;
-  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; user-select: none; }
+.ms {
+  font-family: "Material Symbols Outlined";
+  font-weight: 400;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+  display: inline-block;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+  user-select: none;
+}

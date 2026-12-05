@@ -1,8 +1,8 @@
 # Methodik der Datenanreicherung
 
-**Projekt:** Verbannte Bücher – Datavis auf Basis von Open Data Berlin
-**Stand:** 30.11.2026
-**Umsetzung:** `scripts/enrich.mjs` (Hilfsfunktionen in `scripts/lib.mjs`)
+**Projekt:** Bibliothek verbotener Bücher – Datenstory auf Basis von Open Data Berlin ([verbotene-buecher.honigmitoe.de](https://verbotene-buecher.honigmitoe.de))
+**Stand:** 05.12.2026
+**Umsetzung:** `scripts/enrich.mjs` und `scripts/themes.mjs` (Hilfsfunktionen in `scripts/lib.mjs`), Darstellung in `src/`
 
 Dieses Dokument beschreibt, wie der Ausgangsdatensatz mit zusätzlichen Informationen zu Autor\*innen und Büchern angereichert wurde. Es zeigt auch, wo die Grenzen der Anreicherung liegen und wie verlässlich die Ergebnisse sind.
 
@@ -15,7 +15,7 @@ Dieses Dokument beschreibt, wie der Ausgangsdatensatz mit zusätzlichen Informat
 | Kennzahl                                          | Wert  |
 | ------------------------------------------------- | ----- |
 | Titel                                             | 4.764 |
-| Titel ohne Autor\*in                              | 556   |
+| Titel ohne Autor\*in                              | 536   |
 | Titel ohne Erscheinungsjahr                       | 639   |
 | Unterschiedliche Autor\*innen (Vor- und Nachname) | 3.377 |
 | … davon mit Vor- **und** Nachnamen                | 3.053 |
@@ -33,15 +33,16 @@ Dieses Dokument beschreibt, wie der Ausgangsdatensatz mit zusätzlichen Informat
 
 ## 2. Verwendete offene Datenquellen
 
-| Quelle                                                             | Zugriff                                        | Lizenz                                        | Verwendet für                                                       |
-| ------------------------------------------------------------------ | ---------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------- |
-| **Wikidata**                                                       | SPARQL-Endpoint `query.wikidata.org`           | CC0                                           | Personenkandidaten, Lebensdaten, Orte, Todesursachen, Berufe, Werke |
-| **Gemeinsame Normdatei (GND)** der Deutschen Nationalbibliothek    | [lobid-gnd](https://lobid.org/gnd) (hbz)       | CC0                                           | zweite Kandidatenquelle, v. a. für weniger bekannte Personen        |
-| **Wikimedia Commons**                                              | API `commons.wikimedia.org` (`prop=imageinfo`) | je Bild (Public Domain, CC0, CC BY, CC BY-SA) | Porträts mit Urheber und Lizenz                                     |
-| **Deutsche Nationalbibliothek – Katalog**                          | SRU `services.dnb.de/sru/dnb`                  | CC0                                           | Titelnachweis, Seitenzahl der Erstausgabe                           |
-| **K10plus** (GBV/SWB) und **DANTE**                                | SRU `sru.k10plus.de`, `api.dante.gbv.de`       | CC0                                           | Basisklassifikation/Sachgruppe, GND-Schlagwörter, Gattung           |
-| **Liste der 1933 verbrannten Bücher** (de.wikipedia)               | MediaWiki API                                  | CC BY-SA 4.0                                  | Schwarze Listen von W. Herrmann (Bücherverbrennung)                 |
-| **Deutsche Wikipedia** (ersatzweise englische Wikipedia für Werke) | MediaWiki Action API (`prop=extracts`)         | CC BY-SA 4.0                                  | Kurzbiografien, Werkbeschreibungen                                  |
+| Quelle                                                              | Zugriff                                        | Lizenz                                        | Verwendet für                                                       |
+| ------------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------- |
+| **Wikidata**                                                        | SPARQL-Endpoint `query.wikidata.org`           | CC0                                           | Personenkandidaten, Lebensdaten, Orte, Todesursachen, Berufe, Werke |
+| **Gemeinsame Normdatei (GND)** der Deutschen Nationalbibliothek     | [lobid-gnd](https://lobid.org/gnd) (hbz)       | CC0                                           | zweite Kandidatenquelle, v. a. für weniger bekannte Personen        |
+| **Wikimedia Commons**                                               | API `commons.wikimedia.org` (`prop=imageinfo`) | je Bild (Public Domain, CC0, CC BY, CC BY-SA) | Porträts mit Urheber und Lizenz                                     |
+| **Deutsche Nationalbibliothek – Katalog**                           | SRU `services.dnb.de/sru/dnb`                  | CC0                                           | Titelnachweis, Seitenzahl der Erstausgabe                           |
+| **K10plus** (GBV/SWB) und **DANTE**                                 | SRU `sru.k10plus.de`, `api.dante.gbv.de`       | CC0                                           | Basisklassifikation/Sachgruppe, GND-Schlagwörter, Gattung           |
+| **lobid-resources** (hbz) und **B3Kat** (Bibliotheksverbund Bayern) | lobid-API, SRU `bvbr.bib-bvb.de`               | CC0                                           | weitere GND-Schlagwörter für Werke ohne Thema (3.13)                |
+| **Liste der 1933 verbrannten Bücher** (de.wikipedia)                | MediaWiki API                                  | CC BY-SA 4.0                                  | Schwarze Listen von W. Herrmann (Bücherverbrennung)                 |
+| **Deutsche Wikipedia** (ersatzweise englische Wikipedia für Werke)  | MediaWiki Action API (`prop=extracts`)         | CC BY-SA 4.0                                  | Kurzbiografien, Werkbeschreibungen                                  |
 
 Bewusst **nicht** verwendet wurden kommerzielle Quellen und KI-generierte Texte. Inhaltsbeschreibungen für Bücher ohne eigenen Wikipedia-Artikel wurden nicht erzeugt. Für die meist unbekannten Titel wären sie weitgehend erfunden.
 
@@ -113,7 +114,7 @@ Geändert werden so 47 verschiedene Wörter (z. B. Göring, Österreich, Märche
 | `Sämtliche Ausgaben` | alle Ausgaben dieses Titels („Sämtl. Ausgaben“), ggf. eingeschränkt (`ban_note`, z. B. „aus Freidenker- u. SPD.-Verlagen“) | 33     |
 | `Gesamtwerk`         | alle Schriften einer Person („Sämtliche Schriften“) – **kein einzelnes Buch**                                              | 562    |
 
-Gesamtwerk-Verbote zählen im Dashboard nicht als Titel: Sie fehlen in Erscheinungsjahren, Verlagen, Verlagsorten und „Titel nach Geschlecht“.
+Gesamtwerk-Verbote sind kein einzelnes Buch: Sie haben kein Erscheinungsjahr und keinen Verlag. Im Bücherregal stehen sie als je ein Buch pro Person.
 
 **Weitere Zusatzinfos:**
 
@@ -121,9 +122,9 @@ Gesamtwerk-Verbote zählen im Dashboard nicht als Titel: Sie fehlen in Erscheinu
 - **Mitwirkende** (`contributor`): Mitautoren und Herausgeberin, z. B. „Walter Tezlaff (Mitautor\*in)“. Sie werden bisher nicht angereichert.
 - **Reihen** (`series`).
 
-**Personen-ID** (`person_id`): Namensvarianten und Pseudonyme, die auf dieselbe Person zeigen (gleiche Wikidata- bzw. GND-ID, Zuordnung hoch/mittel), erhalten dieselbe ID. Aus 3.377 Namensschreibungen werden so **3.358 Personen**, z. B. Konrad Heiden = „Klaus Bredow“, Herwarth Walden = „Walter Sturm“, „Konstantin Fin“ = „Konstantin Finn“. Alle Varianten einer Person stehen in `name_variants`. Personenbezogene Zahlen im Dashboard zählen jede Person einmal.
+**Personen-ID** (`person_id`): Namensvarianten und Pseudonyme, die auf dieselbe Person zeigen (gleiche Wikidata- bzw. GND-ID, Zuordnung hoch/mittel), erhalten dieselbe ID. Aus 3.377 Namensschreibungen werden so **3.358 Personen**, z. B. Konrad Heiden = „Klaus Bredow“, Herwarth Walden = „Walter Sturm“, „Konstantin Fin“ = „Konstantin Finn“. Alle Varianten einer Person stehen in `name_variants`.
 
-> **Hinweis zu den Zahlen in diesem Dokument:** Die Abschnitte 3.5–3.9 und 4 zählen _Namensschreibungen_ (3.377). Das Dashboard zählt _Personen_ (3.358). Die Werte weichen daher leicht ab, z. B. 2.112 zugeordnete Namensschreibungen gegenüber 2.093 Personen.
+> **Hinweis zu den Zahlen in diesem Dokument:** Die Abschnitte 3.5–3.9 und 4 zählen _Namensschreibungen_ (3.377). Wer Personen zählen will, nutzt `person_id` (3.358 Personen). Die Werte weichen daher leicht ab, z. B. 2.112 zugeordnete Namensschreibungen gegenüber 2.093 Personen.
 
 ### 3.1 Autor\*innen extrahieren
 
@@ -201,7 +202,7 @@ Gibt es nur einen Kandidaten, zählt der Vorsprung als unbegrenzt. Die Stufe ric
 - **Verwandte gleichen Namens:** „Ignaz Zadek“ senior und junior.
 - **Namensgleichheit mit historischen Personen:** „Georg Forster“, 1754–1794.
 
-**Empfehlung:** Für Auswertungen werden nur Zuordnungen der Stufen **hoch** und **mittel** verwendet (zusammen 2.112 Autor\*innen, 63 %). Das Dashboard ist entsprechend voreingestellt.
+**Empfehlung:** Für Auswertungen werden nur Zuordnungen der Stufen **hoch** und **mittel** verwendet (zusammen 2.112 Autor\*innen, 63 %). Die Website zeigt Personendaten (Porträt, Biografie, Lebensdaten) ebenfalls nur für diese beiden Stufen.
 
 ### 3.6 Einordnung des Sterbeorts
 
@@ -256,7 +257,7 @@ Ist kein Urheber angegeben oder steht dort nur „Unknown author“ o. ä., wird
 | CC BY (3.0, 4.0)            | 19     |
 | sonstige freie Lizenzen     | 19     |
 
-**Bildnachweis:** Bei CC-BY- und CC-BY-SA-Bildern müssen Urheber und Lizenz genannt werden. Das Dashboard zeigt den Nachweis deshalb direkt unter jedem Porträt.
+**Bildnachweis:** Bei CC-BY- und CC-BY-SA-Bildern müssen Urheber und Lizenz genannt werden. Die Website führt die Nachweise gesammelt im Abschnitt „Methodik und Quellen“ auf.
 
 **Einschränkung:** Das Hauptbild ist in Einzelfällen kein Porträt, sondern z. B. ein Grab oder eine Gedenktafel. Vor einer Veröffentlichung als Galerie sollte man stichprobenartig prüfen.
 
@@ -401,29 +402,29 @@ Umgesetzt in `scripts/places.mjs`. Grundlage ist der Verlagsort der Erstausgabe.
 
 **Ergebnis:** 4.101 Einträge an 280 Orten haben Koordinaten. Das sind 99,8 % der Einträge mit brauchbarer Ortsangabe; 655 Einträge haben gar keine Ortsangabe. Felder: `place_name`, `place_qid`, `place_lat`, `place_lon`, `place_country`.
 
-Die Kartenansicht wurde inzwischen durch das Themen-Raster ersetzt (3.13). Die Ortsfelder bleiben in den Daten und erscheinen auf der Karteikarte.
+Die Ortsfelder bestimmen die Gruppierung „Verlagsort“ im Bücherregal und den Erscheinungsort auf der Karte der Buchrückseite.
 
-### 3.13 Schlagwort-Cluster (Themen-Raster)
+### 3.13 Themen (Schlagwort-Cluster)
 
-Umgesetzt in `src/clusters.js` (im Browser berechnet, nicht in der Pipeline). Die GND-Schlagwörter aus DNB/K10plus (3.10) kommen in über 1.100 Varianten vor. Für die Einfärbung werden sie zu sechs inhaltlichen Clustern zusammengefasst. (Religion war zunächst ein eigenes Cluster und ist mit Kultur & Philosophie zusammengelegt.) Alles andere steht unter „Sonstige“. Die Zahlen enthalten die händischen Zuordnungen (695 Werke) und die automatischen Zuordnungen (884 Werke, siehe unten):
+Umgesetzt in `src/clusters.js` (im Browser berechnet, nicht in der Pipeline). Die GND-Schlagwörter aus DNB/K10plus (3.10) kommen in über 1.100 Varianten vor. Für die Einfärbung werden sie zu sechs inhaltlichen Clustern zusammengefasst. Alles andere steht unter „Sonstige“. Die Zahlen enthalten die händischen Zuordnungen (730 Werke) und die automatischen Zuordnungen (680 Werke, siehe unten):
 
 | Thema                          | Beispiele für Schlagwörter                                                                                                                                                                    | Einträge |
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| Belletristik                   | Prosa, Lyrik, Drama, Kurzepik, Kriegsliteratur                                                                                                                                                | 786      |
+| Belletristik                   | Prosa, Lyrik, Drama, Kurzepik, Kriegsliteratur                                                                                                                                                | 796      |
 | Kultur, Philosophie & Religion | Kunst, Fotografie, Theater, Philosophie, Ethik, Astrologie, Wahrsagen, Theologie, Kirche, Judentum, Freimaurer                                                                                | 556      |
-| Staat & Krieg                  | Politik, Partei, Staatslehre, Verwaltung, Weimarer Republik, Diplomatie, Erster Weltkrieg, Militär, Pazifismus, Spanischer Bürgerkrieg                                                        | 395      |
-| Familie, Körper & Psyche       | Sexualwissenschaft, Medizin, Psychologie, Frau, Ehe, Vererbung                                                                                                                                | 476      |
-| NS & Faschismus                | Nationalsozialismus, Drittes Reich, Hitler, NSDAP, Faschismus, Dollfuß, Antisemitismus, Rassismus                                                                                             | 297      |
-| Kommunismus & Sowjetunion      | Russland, Sowjetunion, Marxismus, Lenin, Sozialdemokratie, Arbeiter, Novemberrevolution                                                                                                       | 625      |
-| Sonstige                       | Gesamtwerk-Verbote („Sämtliche Schriften“, 567), keine Schlagwörter, nur sonstige Schlagwörter (Recht, Schule, Volkswirtschaft, Reise; Länder/Orte) oder händisch „Sonstige“ (zusammen 1.054) | 1.621    |
+| Staat & Krieg                  | Politik, Partei, Staatslehre, Verwaltung, Weimarer Republik, Diplomatie, Erster Weltkrieg, Militär, Pazifismus, Spanischer Bürgerkrieg                                                        | 363      |
+| Familie, Körper & Psyche       | Sexualwissenschaft, Medizin, Psychologie, Frau, Ehe, Vererbung                                                                                                                                | 485      |
+| NS & Faschismus                | Nationalsozialismus, Drittes Reich, Hitler, NSDAP, Faschismus, Dollfuß, Antisemitismus, Rassismus                                                                                             | 319      |
+| Kommunismus & Sowjetunion      | Russland, Sowjetunion, Marxismus, Lenin, Sozialdemokratie, Arbeiter, Novemberrevolution                                                                                                       | 635      |
+| Sonstige                       | Gesamtwerk-Verbote („Sämtliche Schriften“, 567), keine Schlagwörter, nur sonstige Schlagwörter (Recht, Schule, Volkswirtschaft, Reise; Länder/Orte) oder händisch „Sonstige“ (zusammen 1.054) | 1.622    |
 
-Das frühere Cluster „Staat, Recht & Gesellschaft“ wurde auf Wunsch aufgelöst. Seine Staats- und Politik-Schlagwörter gehören jetzt zu „Staat & Krieg“, das Krieg & Frieden ersetzt. Recht, Gesellschaft, Bildung und Wirtschaft zählen wie der Völkerkunde-Teil von „Kultur“ zu „Sonstige“ und werden händisch zugeordnet.
+Staats- und Politik-Schlagwörter gehören zu „Staat & Krieg“. Recht, Gesellschaft, Bildung und Wirtschaft zählen wie der Völkerkunde-Teil von „Kultur“ zu „Sonstige“ und werden händisch zugeordnet.
 
-**Gesamtwerk:** Alle Einträge mit `ban_scope` = Gesamtwerk (562, Titel „Sämtliche Schriften …“, auch „von und über …“) sowie fünf Einzeltitel, die ebenfalls das ganze Werk meinen („Samtliche Schriften“, „Gesammelte Werke/Schriften“, „Sämtliche Veröffentlichungen“). „Sämtliche Ausgaben“ eines einzelnen Titels zählt nicht dazu, ebenso wenig „Sämtliche Gewerkschaftsschriften“ und „Alaska Jim … Sämtl. Bände“ (thematisch bzw. eine Reihe). Diese Einträge zählen zu „Sonstige“ (zunächst eigene Kategorie „Gesamtwerk“, auf Wunsch mit „unbekannt“ zusammengelegt). Die Regel hat Vorrang vor Schlagwörtern und händischer Zuordnung, die Einträge tauchen in der Zuordnen-Ansicht nicht auf. Im Raster-Tooltip steht als Herkunft „Gesamtwerk“.
+**Gesamtwerk:** Alle Einträge mit `ban_scope` = Gesamtwerk (562, Titel „Sämtliche Schriften …“, auch „von und über …“) sowie fünf Einzeltitel, die ebenfalls das ganze Werk meinen („Samtliche Schriften“, „Gesammelte Werke/Schriften“, „Sämtliche Veröffentlichungen“). „Sämtliche Ausgaben“ eines einzelnen Titels zählt nicht dazu, ebenso wenig „Sämtliche Gewerkschaftsschriften“ und „Alaska Jim … Sämtl. Bände“ (thematisch bzw. eine Reihe). Diese Einträge zählen zu „Sonstige“. Die Regel hat Vorrang vor Schlagwörtern und händischer Zuordnung, die Einträge tauchen in der Zuordnen-Ansicht nicht auf.
 
 **Regel:** Jedes Schlagwort eines Buchs zählt für das Cluster, dessen Muster es trifft. Das Cluster mit den meisten Treffern gewinnt. Russland und Sowjetunion gehören bewusst zum Cluster Kommunismus & Sowjetunion, weil die Titel fast immer die Sowjetunion als politisches System behandeln. NS-Themen und kommunistische Themen sind getrennt. Allgemeine Begriffe („Politik“, „Partei“, „Staat“, „Ideologie“, „Frau“, „Jugend“, „Asien“) zählen halb, weil sie oft nur Kontext sind. Europäische Länder- und Ortsnamen sowie Sprach- und Rahmenangaben („Literatur“, „Deutsch“, „Deutschland“, „Österreich“, „Geschichte“) zählen gar nicht. Bei Gleichstand gilt die Reihenfolge Belletristik → NS & Faschismus → Kommunismus & Sowjetunion → Staat & Krieg → Familie, Körper & Psyche → Kultur, Philosophie & Religion. Beispiel: „Novemberrevolution, Prosa, Literatur, Deutsch“ → Belletristik.
 
-**Händische Zuordnung:** Werke ohne Thema aus den Schlagwörtern (keine Schlagwörter oder nur Länder/Orte) lassen sich in der Ansicht `#zuordnen` einzeln einem Thema zuordnen. Die Zuordnungen stehen in `public/data/themen_manuell.json` (Buch-ID → Thema; `rest` = unbekannt). Sie haben Vorrang vor der automatischen Zuordnung und werden im Raster als „händisch“ gekennzeichnet. Vorschläge in der Ansicht (häufigstes Thema der anderen Werke derselben Autor\*in, Sachgruppe, Katalogkennzeichen Belletristik) sind nur Hilfen. Übernommen wird nur, was ausdrücklich gewählt wird.
+**Händische Zuordnung:** Werke ohne Thema aus den Schlagwörtern (keine Schlagwörter oder nur Länder/Orte) lassen sich in der Ansicht `#zuordnen` einzeln einem Thema zuordnen. Die Zuordnungen stehen in `public/data/themen_manuell.json` (Buch-ID → Thema; `rest` = unbekannt). Sie haben Vorrang vor der automatischen Zuordnung. Vorschläge in der Ansicht (häufigstes Thema der anderen Werke derselben Autor\*in, Sachgruppe, Katalogkennzeichen Belletristik) sind nur Hilfen. Übernommen wird nur, was ausdrücklich gewählt wird.
 
 **Automatische Zuordnung** (`scripts/themes.mjs`, Ergebnis in `public/data/themen_auto.json`, zur Durchsicht `data/themen_auto.csv`): Für die 1.708 Werke, die nach Schlagwörtern, Gesamtwerk und händischer Zuordnung noch offen waren, in zwei Stufen:
 
@@ -449,47 +450,34 @@ Das frühere Cluster „Staat, Recht & Gesellschaft“ wurde auf Wunsch aufgelö
 
 **Stichprobe:** 45 sichere Zuordnungen; etwa 40 davon sind plausibel. Fehler entstehen vor allem durch die Klassifikation, z. B. eine Kunst-Sachgruppe für ein politisches Buch (darum die Titelregel) oder durch Mehrdeutigkeiten wie „Front“.
 
-**Rangfolge:** Gesamtwerk (→ Sonstige) → händisch → Schlagwörter → automatisch. Im Raster steht die Herkunft im Tooltip („automatisch: weitere Kataloge“ bzw. „automatisch: Titel/Autor\*in/Verlag“). In der Ansicht `#zuordnen` lassen sich die automatisch zugeordneten Werke unter „automatisch zugeordnet (prüfen)“ durchgehen. Eine händische Zuordnung überschreibt sie. Unsichere Vorschläge erscheinen dort als Vorschlag mit Begründung.
+**Rangfolge:** Gesamtwerk (→ Sonstige) → händisch → Schlagwörter → automatisch (umgesetzt in `themeSource()` in `src/clusters.js`). Eine händische Zuordnung überschreibt alle anderen. In der Arbeitsansicht `#zuordnen` lassen sich automatisch zugeordnete Werke unter „automatisch zugeordnet (prüfen)“ durchgehen; unsichere Vorschläge erscheinen dort mit Begründung.
 
 **Grenzen:** Gut die Hälfte der Einträge hat keine Schlagwörter, weil die Kataloge der 1920er/30er-Jahre oft nicht verschlagwortet sind. Die Cluster sind eine redaktionelle Zuordnung und keine Normdaten-Klassifikation. Die vollständige Schlagwortliste mit Häufigkeiten steht in `data/schlagwoerter.csv`.
 
-**Darstellung:** Jeder Eintrag ist ein Rechteck im DIN-A-Seitenverhältnis (1 : √2, hochkant). Die Rechtecke sind nach Cluster und Erscheinungsjahr geordnet. Ihre Größe wird so berechnet, dass alle Einträge auf den Bildschirm passen. Ein Punkt markiert die Einträge auf den Schwarzen Listen 1933. Die Rechtecke lassen sich in Gruppen aufteilen:
-
-- **Thema:** die Schlagwort-Cluster oben.
-- **Verlagsort:** die 14 häufigsten Orte (3.12), dazu „weitere Orte“ und „ohne Ortsangabe“.
-- **Bücherverbrennung:** auf den Schwarzen Listen 1933 oder nicht (3.11). Als „ausgenommen“ markierte Titel zählen als nicht gelistet.
-- **Gesamtwerk:** `ban_scope` = Gesamtwerk gegenüber Einzeltiteln und sämtlichen Ausgaben.
-- **Im Exil gestorben:** `death_context` der Autor\*in (3.6). „Exil/Ausland“ gegenüber Heimat oder Lager/Haft. „Sterbeort unbekannt“ umfasst Autor\*innen ohne sichere Zuordnung (niedrig), ohne bekannten Sterbeort und Einträge ohne Autor\*in.
-
-Innerhalb jeder Gruppe gilt die Ordnung nach Thema und Jahr. Bei vielen Gruppen haben die Rechtecke eine Mindestgröße, das Raster wird dann länger als der Bildschirm. Filter blenden nicht passende Einträge ab, ihre Position bleibt dabei gleich. Die Themenfarben stammen aus dem Cover-Design (`--th-*` in `src/index.css`): Belletristik Blau, Kultur, Philosophie & Religion Türkis, Staat & Krieg Gelb, Familie, Körper & Psyche Rosa, NS & Faschismus Lila, Kommunismus & Sowjetunion Rot, Sonstige Creme. Sie gelten in heller und dunkler Darstellung gleich.
+**Farben:** Die Themenfarben stammen aus dem Cover-Design (`--th-*` in `src/index.css`): Belletristik Blau, Kultur, Philosophie & Religion Türkis, Staat & Krieg Gelb, Familie, Körper & Psyche Rosa, NS & Faschismus Lila, Kommunismus & Sowjetunion Rot, Sonstige Creme. Sie gelten in heller und dunkler Darstellung gleich.
 
 ### 3.14 Bücherregal
 
-Umgesetzt in `src/ShelfStage.jsx`. Das Regal zeigt alle Einträge als DIN-A-Rechtecke in den Themenfarben (3.13). Die Bücher stehen fortlaufend. Zwischen zwei Gruppen steht ein Trenner, eine neue Gruppe beginnt also nicht in einer neuen Zeile. Die Beschriftung des Trenners belegt keinen eigenen Platz, sondern liegt auf halbtransparentem Grund über der Reihe darüber. Sind zwei Trenner zu nah beieinander (z. B. bei einzelnen Jahren), wird nur die erste Beschriftung gezeigt. „Ordnen nach“: Thema, Erscheinungsjahr, Autor\*in A–Z, Verlagsort, Bücherverbrennung, Gesamtwerk, Im Exil gestorben. Innerhalb einer Gruppe gilt die Reihenfolge Thema → Jahr → Autor\*in, bei Autor\*in A–Z Nachname → Titel.
+Umgesetzt in `src/ShelfStage.jsx` (Regal) und `src/groupings.js` (Reihenfolge und Gruppen). Das Regal zeigt alle Einträge als Bücher im DIN-A-Format (1 : √2) in den Themenfarben (3.13). Die Bücher stehen fortlaufend; zwischen zwei Gruppen steht ein Trenner, der einen Buchplatz belegt und die Gruppe beschriftet (Anzahl, Name, Pfeil). So hat jede Zeile gleich viele Plätze und das Regal rechts eine gerade Kante.
 
-- **Gesamtübersicht:** Die Buchgröße wird so berechnet, dass das ganze Regal auf den Bildschirm passt. Der Rahmen unter dem Mauszeiger zeigt den Ausschnitt, den die Nahansicht öffnet.
-- **Nahansicht:** derselbe Regalplan, vergrößert. Zeilen, Positionen und Abstände (je 0,12 Buchbreiten zwischen Büchern und Reihen) sind identisch, nur der Maßstab ändert sich. Der Maßstab richtet sich nach der Bildschirmbreite: Es sind etwa fünf Bücher nebeneinander zu sehen (Cover 150–480 px breit), Schrift und Porträt wachsen mit. Jedes Cover zeigt oben Autor\*in und Titel (linksbündig, Titel in Versalien), unten links den Verlagsort und unten rechts das Erscheinungsjahr, alles in der Schrift Jost (Google Fonts). Das Porträt der Autor\*in (3.8) steht, wenn vorhanden, mittig etwas unterhalb der Mitte; es ist als Duplex gefärbt: Die Graustufen des Fotos laufen von der dunklen zur hellen Cover-Farbe (Hintergrund bzw. Schrift), umgesetzt als SVG-Filter je Thema. Bewegen per Ziehen, Scrollen oder Pfeiltasten. Die Übersichtskarte in der Ecke zeigt die Position im Regal und ist selbst anklickbar.
-- **Suche:** blendet nicht passende Bücher ab. Enter springt in der Nahansicht zum nächsten Treffer.
+**Geordnet nach:** Autor\*in A–Z (Voreinstellung), Thema, Erscheinungsjahr (1939 als eigenes Jahr), Verlagsort, Bücherverbrennung, Gesamtwerk. Innerhalb einer Gruppe gilt die Reihenfolge Thema → Jahr → Autor\*in, bei Autor\*in A–Z Nachname → Titel.
 
-Die Schriftfarbe ist je Thema festgelegt (`--th-*-ink`): ein heller Ton derselben Farbe auf Blau und Lila, sonst ein dunkler.
+- **Gesamtübersicht** (Canvas): Die Buchgröße wird so berechnet, dass das ganze Regal auf den Bildschirm passt. Beim Überfahren zeigt ein Tooltip Autor\*in und Titel; ein Klick zoomt in die Nahansicht.
+- **Nahansicht** (DOM): derselbe Regalplan, vergrößert. Zeilen, Positionen und Abstände sind identisch, nur der Maßstab ändert sich (etwa fünf Bücher nebeneinander). Jedes Cover zeigt Autor\*in und Titel, das Porträt der Autor\*in als Duplex in den Themenfarben (3.8), unten Verlagsort und Jahr. Bewegen per Ziehen, Scrollen oder Pfeiltasten; die Übersichtskarte in der Ecke zeigt die Position (nicht auf dem Handy).
+- **Texturen:** Über jedem Cover liegt eine Papier-Textur im Modus „Multiplizieren“ (`public/img/`, eigene Arbeit). Bücher auf den Schwarzen Listen 1933 (3.11) zeigen eine von zwei Texturen mit Brandspuren (`burned.jpg`, `burned-1.jpg`), alle übrigen `standard.jpg`.
+- **Übergänge:** Umsortieren, Einfärben und Abblenden gleiten in der Gesamtübersicht von der alten zur neuen Lage; der Wechsel in die Nahansicht ist ein Zoom auf die Zielstelle.
 
----
+**Buchrückseite** (`src/BookFlip.jsx`): Bücher der Nahansicht lassen sich anklicken. Das Buch hebt sich aus dem Regal, wird vergrößert und dreht sich um. Die Rückseite zeigt einen Satz zu den Lebensdaten, die Wikipedia-Einleitung zur Person (beginnend mit „Er“/„Sie“) bzw. zum Werk mit Quellenlink, einen Satz zur Erstausgabe („_Titel_ erschien [Jahr] beim Verlag _Verlag_ in [Ort].“) und eine Karte mit Geburts-, Sterbe- und Erscheinungsort (Natural Earth 1:110m über world-atlas; Ortsnamen auf die Stadt gekürzt, `src/places.js`). Der Text wird satzweise gekürzt, bis er ohne Scrollen auf die Rückseite passt.
 
 ### 3.15 Aufbau der Seite (Scrollytelling)
 
-Umgesetzt in `src/Story.jsx`. Die Website ist eine einzige Seite; Dashboard und Themen-Raster werden nicht mehr gezeigt (`src/App.jsx`, `src/Raster.jsx` und `src/charts.jsx` sind noch im Projekt, aber nicht eingebunden). Die Arbeitsansicht `#zuordnen` bleibt erreichbar. Schriften: Überschriften und Bedienelemente Jost, Fließtext Libre Baskerville (beide Google Fonts).
+Umgesetzt in `src/Story.jsx`. Die Website ist eine einzige Seite; Schrift durchgehend Jost (Google Fonts), Symbole Material Symbols.
 
-1. **Hero:** Titel-Schriftzug „Bibliothek verbotener Bücher“ als SVG in der Mitte, darunter Linie, Unterzeile und Pfeil; an den Ecken vier freigestellte, gedrehte und teils angeschnittene Buchumschläge mit demselben Schatten wie die Bücher der Nahansicht (Dateien in `public/img/hero/`, Lage in `HERO_BOOKS`).
-2. **Intro** als schmale, zentrierte Textspalte mit dem Titelblatt der ersten Verbotsliste der Reichsschrifttumskammer (Liste 1, Oktober 1935; Digitalisat ULB Münster, Public Domain Mark 1.0, `public/img/liste-schaedliches-schrifttum-1935.jpg`).
-3. **Geschichte in acht Schritten** über dem festgehaltenen Regal (volle Breite, randlos). Zuerst erscheint nur die Grafik; die Textkarten kommen beim Weiterscrollen und stehen mittig über den Gesamtübersichten, links neben den Nahansichten. Oben links steht „Geordnet nach …“ mit der jeweiligen Ordnung als Text, mittig erscheinen ab der Einführung der Themen die Themen-Chips. Schritte: Gesamtübersicht nach Autor\*in A–Z ohne Farben → eingefärbt nach Thema → Nahansichten mit je einem hervorgehobenen Buch (alle anderen abgeblendet): Kommunismus & Sowjetunion (Heinrich Vogeler, „Reise durch Russland“), Familie, Körper & Psyche auf den Schwarzen Listen (Ben B. Lindsey, „Die Revolution der modernen Jugend“), Belletristik (Ödön von Horváth, „Jugend ohne Gott“), Gesamtwerk (Bertolt Brecht, „Sämtliche Schriften“) → Gesamtübersicht nach Thema → nach Verlagsort. Zwischen zwei Nahansichten gleitet das Regal direkt zum nächsten Buch. Die Beispielbücher stehen als IDs in `EXAMPLES`; alle Zahlen in den Texten werden aus den Daten berechnet.
-4. **Selbst entdecken:** eigene, gleich aufgebaute Grafik nach dem Scrollytelling, voll bedienbar: „Geordnet nach“ als Auswahl, Suche über einen runden Knopf (öffnet sich in derselben Zeile über den Chips; Enter springt zum nächsten Treffer; Umlaute werden wie im Datensatz transliteriert, „Kästner“ findet „Kaestner“), Klick auf einen Chip zeigt nur die Werke dieses Themas. In der Nahansicht führt der Knopf „Gesamtübersicht“ links oben (oder Esc) zurück.
-5. **Methodik und Quellen** unter der Erkundung: Daten, Anreicherung, Themen (Zahlen je Herkunft aus den Daten berechnet), Grenzen, Bildnachweise und Schriften.
-
-**Buchrückseiten** (`src/BookFlip.jsx`): In der Erkundung lassen sich Bücher der Nahansicht anklicken, wenn ein Werktext (Wikipedia), eine Kurzbiografie oder Geburts-/Sterbeort der Autor*in bekannt sind (rund 2.500 Einträge); beim Überfahren werden sie etwas größer und werfen einen weiteren Schatten. Das Buch hebt sich aus dem Regal, wird vergrößert und dreht sich auf die Rückseite (nur Jost, Farben und Textur wie die Vorderseite). Sie zeigt nur den Text zur Autor*in und/oder zum Werk (mit Quellenlink) und eine Karte mit Geburtsort (Ring) und Sterbeort (Punkt) auf Ländergrenzen als Linien (Natural Earth 1:110m über world-atlas; Ausschnitt mindestens ca. 34° × 20°, damit Nachbarländer erkennbar bleiben). Ohne Biografie steht stattdessen ein Satz: „[Name] wurde [Jahr] in [Ort] geboren und verstarb [Jahr] in [Ort].“ (nur mit den bekannten Teilen). Die Porträt-Nachweise stehen gesammelt im Abschnitt „Methodik und Quellen“.
-
-Trenner belegen im Regal einen Buchplatz, damit jede Zeile gleich viele Plätze hat und das Regal rechts eine gerade Kante bildet. Auf den Covern steht unten links der Verlagsort, unten rechts das Jahr. Über jedem Cover liegt eine Papier-Textur im Modus „Multiplizieren“ (`public/img/`): Bücher auf den Schwarzen Listen 1933 (3.11) zeigen zufällig, aber je Buch fest, eine von zwei Texturen mit Brandspuren (`burned.jpg`, `burned-1.jpg`), alle übrigen `standard.jpg`.
-
-Übergänge: Umsortieren, Einfärben und Abblenden gleiten in der Gesamtübersicht von der alten zur neuen Lage. Der Wechsel in die Nahansicht ist ein Zoom auf die Zielstelle; der Rückweg ist leichter: Die Gesamtübersicht setzt nur leicht vergrößert an und blendet auf, während die Nahansicht zurückweicht. Seitenhintergrund `#EAEAEA`; Bücher ohne Themenfarbe `--book-plain`.
+1. **Hero:** Titel-Schriftzug als SVG, darunter Unterzeile und Pfeil; an den Rändern freigestellte, gedrehte Buchumschläge (Dateien in `public/img/hero/`, Lage für Desktop und Handy in `HERO_BOOKS`).
+2. **Intro:** Textspalte mit dem Titelblatt der ersten Verbotsliste (Liste 1, Oktober 1935; Digitalisat ULB Münster, Public Domain Mark 1.0).
+3. **Scrollytelling** über dem festgehaltenen Regal. Schritte (`STEPS`): Gesamtübersicht nach Autor\*in ohne Farben → eingefärbt nach Thema → Nahansichten mit je einem hervorgehobenen, anklickbaren Buch: Kommunismus (Walter Ulbricht, „Revolutionäre Streikführung“), Familie, Körper & Psyche (Johanna Elberskirchen, „Die Liebe des dritten Geschlechts“), NS & Faschismus (Rudolf von Sebottendorf, „Bevor Hitler kam“), Belletristik auf den Schwarzen Listen (Ernest Hemingway, „In einem anderen Land“), Gesamtwerk (Bertolt Brecht) → nach Erscheinungsjahr → nach Verlagsort. Die Beispielbücher stehen als IDs in `EXAMPLES`; Zahlen in den Texten werden aus den Daten berechnet. Aussagen im Text sind mit hochgestellten Zahlen belegt (`NOTES`, Liste unter „Methodik und Quellen“). Die Textkarten werden vermessen, damit sie das hervorgehobene Buch nicht verdecken.
+4. **Selbst entdecken:** dieselbe Grafik, voll bedienbar: „Geordnet nach“ als Auswahl, Themen-Chips als Filter, Suche (Umlaute werden wie im Datensatz transliteriert, „Kästner“ findet „Kaestner“).
+5. **Methodik und Quellen:** Daten, Anreicherung, Themen, Grenzen, Werkzeuge und KI, Lizenzen, Quellen im Text, Bildnachweise, Porträt-Nachweise.
 
 ### 3.16 Verlagsnamen ausgeschrieben
 
@@ -555,11 +543,8 @@ node scripts/themes.mjs   # automatische Themen-Zuordnung (nach enrich, nutzt th
 
 ## 8. Quellennachweis für Veröffentlichungen
 
-> Datengrundlage: Liste der verbannten Bücher, Land Berlin / daten.berlin.de.
-> Angereichert mit Wikidata (CC0), der Gemeinsamen Normdatei der Deutschen Nationalbibliothek via lobid.org (CC0)
-> und Texten der Wikipedia (CC BY-SA 4.0). Personen wurden automatisch zugeordnet; Zuordnungen können fehlerhaft sein.
-> Themen-Zuordnung zusätzlich über die Verbundkataloge lobid/hbz und B3Kat.
-> Schrift der Buchcover: Jost (Google Fonts, SIL Open Font License).
-> Bild im Intro: Liste 1 des schädlichen und unerwünschten Schrifttums, Reichsschrifttumskammer, Oktober 1935; Digitalisat ULB Münster (https://sammlungen.ulb.uni-muenster.de/hd/periodical/titleinfo/2539679), Public Domain Mark 1.0.
-> Hero-Cover: Szittya „Das Selbstmörderbuch“ (1925) und Pinner „Tannerhütte“ (1932), Wikimedia Commons, gemeinfrei; Barth „Theologische Existenz heute“ (1933), Foto Concord, Wikimedia Commons, CC BY-SA 4.0 (freigestellt, Bearbeitung unter derselben Lizenz); Kafka „Amerika“ (1927), Foto H.-P. Haack, Wikimedia Commons, CC BY 3.0 (freigestellt).
-> Schriften: Jost und Libre Baskerville (Google Fonts, SIL Open Font License).
+> Datengrundlage: Liste der verbannten Bücher, BerlinOnline GmbH / Berlin.de, daten.berlin.de (CC BY).
+> Angereichert mit Wikidata (CC0), der Gemeinsamen Normdatei der Deutschen Nationalbibliothek via lobid.org (CC0),
+> Katalogdaten von DNB, K10plus, lobid-resources und B3Kat (CC0) sowie Texten der Wikipedia (CC BY-SA 4.0).
+> Personen und Themen wurden überwiegend automatisch zugeordnet; Zuordnungen können fehlerhaft sein.
+> Bildnachweise: siehe Abschnitt „Methodik und Quellen“ auf der Website.

@@ -1,4 +1,4 @@
-// Seite: Hero („Bibliothek verbannter Bücher“) → Intro-Spalte mit Foto → Scrollytelling über dem festgehaltenen
+// Seite: Hero („Bibliothek verbotener Bücher“) → Intro-Spalte mit Foto → Scrollytelling über dem festgehaltenen
 // Bücherregal → „Selbst entdecken“: dieselbe Grafik noch einmal, jetzt voll bedienbar.
 // Grafik-Leiste: links „Geordnet nach …“ (im Story-Teil als Text, in der Erkundung als Auswahl), Mitte Themen-Chips
 // (ab Einführung der Themen; in der Erkundung Klick = nur dieses Thema), rechts Suche (runder Knopf → Eingabe).
@@ -16,14 +16,7 @@ import {
 import { useData } from "./data.js";
 import { BookFlip } from "./BookFlip.jsx";
 import { ALL_CLUSTERS, inkVar } from "./clusters.js";
-import {
-  prepareBooks,
-  GROUPINGS,
-  groupingsFor,
-  onBurnList,
-  LABEL,
-  COLOR,
-} from "./groupings.js";
+import { prepareBooks, GROUPINGS, onBurnList, COLOR } from "./groupings.js";
 import { ShelfStage, useColors, makeSeq, nf } from "./ShelfStage.jsx";
 
 // Alternativen (IDs): kom 12382 Vogeler »Reise durch Russland«, 12367 Ibárruri »Wir werden siegen«, 13567 Pannekoek »Marxismus und Darwinismus« (verbrannt);
@@ -267,7 +260,7 @@ const useMobile = () => {
 /** „Geordnet nach“-Auswahl: eigenes Aufklappmenü statt <select>, damit sich die Optionen gestalten lassen.
  *  Tastatur: ↑/↓ wählen vor, Enter/Leertaste übernimmt, Esc schließt. */
 function GroupSelect({ value, onChange }) {
-  const opts = groupingsFor("regal");
+  const opts = Object.entries(GROUPINGS);
   const cur = Math.max(
     0,
     opts.findIndex(([k]) => k === value),
@@ -838,7 +831,11 @@ export default function Story() {
           </a>
           . <br />
           Stand Dezember 2026 ·{" "}
-          <a href="https://honigmitoe.de/privacy/" target="_blank" rel="noreferrer">
+          <a
+            href="https://honigmitoe.de/privacy/"
+            target="_blank"
+            rel="noreferrer"
+          >
             Impressum und Datenschutz
           </a>
         </p>
@@ -1050,13 +1047,6 @@ const A = ({ href, children }) => (
   </a>
 );
 function Sources({ B }) {
-  const src = useMemo(() => {
-    const m = new Map();
-    for (const b of B)
-      m.set(b.src ?? "none", (m.get(b.src ?? "none") ?? 0) + 1);
-    return m;
-  }, [B]);
-  const n = (k) => nf.format(src.get(k) ?? 0);
   // Porträts, die auf Covern erscheinen (je Person einmal)
   const portraits = useMemo(() => {
     const m = new Map();
@@ -1115,12 +1105,11 @@ function Sources({ B }) {
         passende Schlagwörter kamen die Verbundkataloge{" "}
         <A href="https://lobid.org/resources">lobid</A> (hbz) und{" "}
         <A href="https://www.bib-bvb.de/web/b3kat">B3Kat</A> (Bibliotheksverbund
-        Bayern) hinzu.
-        Wo kein Katalog weiterhalf, wurden Hinweise genutzt: Wörter im Titel,
-        andere Werke derselben Person, der Verlag und die Parteizugehörigkeit
-        laut <A href="https://www.wikidata.org">Wikidata</A>. Die automatischen
-        Zuordnungen wurden stichprobenartig geprüft und bei Bedarf von Hand
-        umsortiert.
+        Bayern) hinzu. Wo kein Katalog weiterhalf, wurden Hinweise genutzt:
+        Wörter im Titel, andere Werke derselben Person, der Verlag und die
+        Parteizugehörigkeit laut <A href="https://www.wikidata.org">Wikidata</A>
+        . Die automatischen Zuordnungen wurden stichprobenartig geprüft und bei
+        Bedarf von Hand umsortiert.
       </p>
 
       <h3>Grenzen</h3>
@@ -1134,14 +1123,14 @@ function Sources({ B }) {
 
       <h3>Werkzeuge und KI</h3>
       <p>
-        Beim Programmieren, bei Vorschlägen für die automatische
-        Themenzuordnung und bei der Suche nach Belegen wurde das KI-Werkzeug{" "}
+        Beim Programmieren, bei Vorschlägen für die automatische Themenzuordnung
+        und bei der Suche nach Belegen wurde das KI-Werkzeug{" "}
         <A href="https://www.anthropic.com/claude">Claude</A> (Anthropic)
         eingesetzt. Fragestellung, Auswahl der Daten und Beispiele, Gestaltung
         und Texte wurden selbst entschieden und verfasst. Fragliche
-        Themenzuordnungen wurden einzeln von Hand entschieden, die Abgleiche
-        mit Wikidata und GND stichprobenartig gesichtet. Details zu Werkzeugen
-        und Ablauf stehen im{" "}
+        Themenzuordnungen wurden einzeln von Hand entschieden, die Abgleiche mit
+        Wikidata und GND stichprobenartig gesichtet. Details zu Werkzeugen und
+        Ablauf stehen im{" "}
         {REPO_URL ? <A href={REPO_URL}>Repository</A> : "Repository"}.
       </p>
 

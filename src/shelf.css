@@ -1,3 +1,5 @@
+/* Seite: Navigation, Hero, Intro, Scrollytelling, Bücherregal, Buchrückseite, Methodik und Footer */
+
 /* Navigation */
 .topnav {
   position: sticky;
@@ -43,67 +45,13 @@
 }
 
 /* Bücherregal: Leiste, Bühne (Gesamtübersicht / Nahansicht), Übersichtskarte */
-.shelf-page {
-  padding: 12px 24px 0;
-}
-.shelf-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 18px;
-}
-.shelf-bar label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-}
-.shelf-bar select,
-.shelf-bar .search {
-  font: inherit;
-  font-size: 14px;
-  padding: 6px 10px;
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  color: var(--text-primary);
-}
-.shelf-bar .search {
-  width: min(340px, 100%);
-}
+
 .hits {
   color: var(--text-secondary);
   font-size: var(--fs-small);
 }
 .hits .linkbtn {
   font-size: var(--fs-small);
-}
-.shelf-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  margin-left: auto;
-  font-size: 12px;
-  color: var(--text-secondary);
-}
-.shelf-legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.shelf-legend i {
-  width: 8px;
-  height: 11px;
-  border-radius: 1px;
-  display: inline-block;
-}
-.shelf-hint {
-  margin: 8px 0 10px;
-  font-size: 12.5px;
-  color: var(--text-secondary);
-}
-.hint {
-  color: var(--text-secondary);
-  font-size: 12px;
 }
 
 .shelf-stage {
@@ -153,7 +101,7 @@
   font-weight: 500;
   font-size: var(--fs-small);
   text-transform: uppercase;
-  letter-spacing: .01em;
+  letter-spacing: 0.01em;
 }
 
 /* Nahansicht */
@@ -426,7 +374,9 @@
   display: block;
   width: 100%;
   height: auto;
-  margin-top: calc(var(--fs-text) * var(--lh-small)); /* immer eine Zeile Abstand zum Text */
+  margin-top: calc(
+    var(--fs-text) * var(--lh-small)
+  ); /* immer eine Zeile Abstand zum Text */
   flex: none;
   font-family: var(--ui);
 }
@@ -581,12 +531,6 @@
   .topnav .brand {
     margin-right: 6px;
   }
-  .shelf-page {
-    padding: 10px 12px 0;
-  }
-  .shelf-legend {
-    margin-left: 0;
-  }
   .minimap {
     right: 10px;
     bottom: 10px;
@@ -644,13 +588,6 @@
   font-size: 13px;
   color: var(--text-primary);
 }
-.book-card .person {
-  display: flex;
-  gap: 14px;
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid var(--grid);
-}
 .book-card figure {
   margin: 0;
   width: 96px;
@@ -682,24 +619,6 @@
   color: var(--text-secondary);
 }
 
-@media (max-width: 700px) {
-  .spine-text .t {
-    font-size: 12px;
-  }
-}
-
-.burn-note {
-  font-size: 13px;
-  padding: 10px 12px;
-  border-radius: 3px;
-  margin: 12px 0;
-  background: var(--band);
-  border-left: 3px solid var(--text-primary);
-}
-.burn-note a {
-  color: var(--text-secondary);
-}
-
 /* ------------------------------------------------------------------------------------------ */
 /* Seite: Hero, Intro, Scrollytelling, Erkundung                                                */
 /* ------------------------------------------------------------------------------------------ */
@@ -708,7 +627,6 @@ h2,
 h3,
 .stage-bar,
 .chip,
-.sep-label,
 .shelf-tip,
 .book-card,
 .minimap,
@@ -1178,7 +1096,9 @@ input {
 }
 .chip.off {
   background: transparent;
-  color: var(--chip-off); /* abgewählt: bewusst grau (Zustand, keine Textfarbe) */
+  color: var(
+    --chip-off
+  ); /* abgewählt: bewusst grau (Zustand, keine Textfarbe) */
   border-color: color-mix(in srgb, var(--c) 70%, transparent);
 }
 .chip:focus-visible {
@@ -1266,15 +1186,6 @@ input {
   font-size: var(--fs-text);
   line-height: var(--lh-text);
 }
-.page-foot {
-  padding: 28px clamp(16px, 3vw, 40px) 48px;
-  font-size: var(--fs-small);
-  color: var(--text-secondary);
-  max-width: 900px;
-}
-.page-foot a {
-  color: inherit;
-}
 
 @media (max-width: 800px) {
   .intro-photo {
@@ -1352,7 +1263,6 @@ a,
 
 /* Weiße Flächen einheitlich: halbtransparent mit Hintergrund-Unschärfe (Farben: --glass in index.css) */
 .topnav,
-.shelf-bar .search,
 .shelf-tip,
 .fb-close,
 .zoom-out,
@@ -1393,4 +1303,16 @@ sup.fn a:hover {
 }
 .method .notes li:target {
   background: var(--chip-off, rgba(0, 0, 0, 0.06));
+}
+
+/* Textlink im Stil eines Buttons (z. B. „Gesamtübersicht“) */
+.linkbtn {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  text-decoration: underline;
+  cursor: pointer;
 }
