@@ -719,10 +719,11 @@ export default function Story() {
             Berlin Open Data
           </a>{" "}
           verfügbar und wurde für diese Bibliothek mit weiteren Infos
-          angereichert. Sie gibt Einblicke in einen vergangenen, rechtsradikalen
-          Kulturkampf der heutzutage wieder an Bedeutung gewinnt und zeigt die
-          Wichtigkeit von Literatur für eine politische Opposition. Scrolle
-          weiter für eine Führung durch die Bibliothek, oder{" "}
+          angereichert. Sie gibt Einblicke in staatliche Zensur und den Eingriff
+          des NS-Regimes in die unterschiedlichsten Bereiche des Lebens.
+          Außerdem zeigt sie den Wert von Literatur als Teil demokratischer
+          Meinungsbildung und oppositioneller Politik. Scrolle weiter für eine
+          Führung durch die Bibliothek, oder{" "}
           <a href="#erkunden" onClick={jumpTo("erkunden")}>
             springe direkt zur interaktiven Darstellung
           </a>
