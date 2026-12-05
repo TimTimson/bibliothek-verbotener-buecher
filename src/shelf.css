@@ -1,0 +1,1396 @@
+/* Navigation */
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.topnav .brand {
+  font-weight: 500;
+  margin-right: 16px;
+}
+.topnav a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 3px;
+}
+.topnav a:hover {
+  background: var(--band);
+  color: var(--text-primary);
+}
+.topnav a.on {
+  color: var(--text-primary);
+  background: var(--band);
+  font-weight: 500;
+}
+
+/* Regal-Seite */
+:root {
+  --wood: #d9cbb4;
+  --wood-edge: #b8a582;
+  --paper-ink: #191919;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --wood: #3a3128;
+    --wood-edge: #574a3c;
+  }
+}
+
+/* Bücherregal: Leiste, Bühne (Gesamtübersicht / Nahansicht), Übersichtskarte */
+.shelf-page {
+  padding: 12px 24px 0;
+}
+.shelf-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+.shelf-bar label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.shelf-bar select,
+.shelf-bar .search {
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-primary);
+}
+.shelf-bar .search {
+  width: min(340px, 100%);
+}
+.hits {
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+}
+.hits .linkbtn {
+  font-size: var(--fs-small);
+}
+.shelf-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.shelf-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.shelf-legend i {
+  width: 8px;
+  height: 11px;
+  border-radius: 1px;
+  display: inline-block;
+}
+.shelf-hint {
+  margin: 8px 0 10px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+.hint {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.shelf-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.shelf-stage .layer {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+.ov.interactive canvas {
+  cursor: zoom-in;
+}
+.ov {
+  position: relative;
+}
+.ov canvas {
+  display: block;
+}
+.ov-frame {
+  position: absolute;
+  pointer-events: none;
+  border: 2px solid var(--text-primary);
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px var(--surface-1);
+}
+.shelf-tip {
+  position: fixed;
+  z-index: 40;
+  pointer-events: none;
+  max-width: 270px;
+  display: grid;
+  gap: 0;
+  line-height: 1.2;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 8px 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  font-size: var(--fs-small);
+  color: var(--text-primary);
+}
+/* Autor*in, darunter der Titel in Versalien (wie auf dem Cover) */
+.shelf-tip b {
+  font-weight: 500;
+  font-size: var(--fs-small);
+  text-transform: uppercase;
+  letter-spacing: .01em;
+}
+
+/* Nahansicht */
+.near {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.near:active {
+  cursor: grabbing;
+}
+.near-inner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.near-inner.anim {
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* Trenner: Balken über die volle Buchhöhe, Beschriftung darüber auf halbtransparentem Grund (überdeckt die Zeile darüber) */
+/* Gruppenschild in der Nahansicht: belegt einen Buchplatz, Maße wie .cv-head / .cv-year (--k = Cover-Maßstab) */
+.sep {
+  position: absolute;
+  z-index: 2;
+  font-family: var(--ui);
+  color: var(--text-primary);
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 1px solid var(--text-primary); /* Rahmen in Buchgröße */
+  border-radius: 1px;
+}
+.sep-count {
+  position: absolute;
+  left: calc(15px * var(--k));
+  right: calc(14px * var(--k));
+  top: calc(14px * var(--k));
+  font-size: calc(9.5px * var(--k));
+  line-height: 1.25;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sep-name {
+  position: absolute;
+  left: calc(15px * var(--k));
+  right: calc(14px * var(--k));
+  top: calc(
+    14px * var(--k) + 9.5px * var(--k) * 1.25 + 3px * var(--k)
+  ); /* Oberkante des Cover-Titels */
+  font-size: calc(26px * var(--k));
+  line-height: 1.12;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* Pfeil etwas größer als die Versalhöhe des Gruppennamens (Jost: 0,7 em), Grundlinie auf Höhe von Jahr/Ort;
+   Kontur in Füllfarbe macht die Linien dicker (Einheit: viewBox, 16 = Pfeilhöhe) */
+.sep .sep-arrow {
+  position: absolute;
+  left: calc(15px * var(--k));
+  bottom: calc(14px * var(--k) + 9.5px * var(--k) * 0.12);
+  height: calc(26px * var(--k) * 0.95);
+  width: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 0.25;
+  stroke-linejoin: miter;
+}
+
+.cover {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 1px;
+  font-family: "Jost", system-ui, sans-serif;
+  font-weight: 500;
+  box-shadow:
+    42px 71px 23px 0 rgba(0, 0, 0, 0),
+    27px 45px 21px 0 rgba(0, 0, 0, 0.01),
+    15px 25px 18px 0 rgba(0, 0, 0, 0.05),
+    7px 11px 13px 0 rgba(0, 0, 0, 0.09),
+    2px 3px 7px 0 rgba(0, 0, 0, 0.1);
+  transition: opacity 0.15s;
+}
+.cover.dim {
+  opacity: 0.15;
+}
+.cover.hit {
+  outline: 3px solid var(--text-primary);
+  outline-offset: 3px;
+}
+.cv-head {
+  position: absolute;
+  left: calc(15px * var(--k));
+  right: calc(14px * var(--k));
+  top: calc(14px * var(--k));
+  display: grid;
+  gap: calc(3px * var(--k));
+}
+.cv-author {
+  font-size: calc(9.5px * var(--k));
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cv-title {
+  font-size: calc(13.5px * var(--k));
+  line-height: 1.12;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  overflow-wrap: break-word;
+  hyphens: manual;
+  display: -webkit-box;
+  -webkit-line-clamp: 11;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cover.has-img .cv-title {
+  -webkit-line-clamp: 5;
+}
+/* Porträt: Duplex aus dunkler und heller Cover-Farbe (SVG-Filter #duo-<thema> in Shelf.jsx) */
+.cv-portrait {
+  position: absolute;
+  left: 50%;
+  top: 61%;
+  transform: translate(-50%, -50%);
+  width: calc(76px * var(--k));
+  height: calc(104px * var(--k));
+  object-fit: cover;
+  object-position: center 20%;
+  pointer-events: none;
+}
+.cv-year,
+.cv-place {
+  position: absolute;
+  bottom: calc(14px * var(--k));
+  font-size: calc(9.5px * var(--k));
+  line-height: 1;
+}
+.near.interactive .cover.clickable {
+  cursor: pointer;
+}
+.near:not(.interactive) {
+  cursor: default;
+}
+.near:not(.interactive) .cover.clickable {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.near:not(.interactive) .cover.clickable:hover {
+  transform: translateY(-4px);
+}
+.near .cover {
+  transition:
+    opacity 0.15s,
+    transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.22s;
+}
+/* Hover (nur Bücher mit Rückseite): etwas größer, weiterer Schatten */
+.near.interactive .cover.clickable:hover {
+  transform: scale(1.04);
+  z-index: 3;
+  box-shadow:
+    60px 100px 34px 0 rgba(0, 0, 0, 0),
+    38px 64px 30px 0 rgba(0, 0, 0, 0.02),
+    21px 36px 26px 0 rgba(0, 0, 0, 0.07),
+    10px 16px 19px 0 rgba(0, 0, 0, 0.12),
+    3px 5px 10px 0 rgba(0, 0, 0, 0.12);
+}
+.cover.lifted {
+  visibility: hidden;
+}
+.near.interactive .cover.clickable:hover 
+/* Aufgeklapptes Buch (BookFlip.jsx): Vorder- und Rückseite, Drehung um die senkrechte Achse */
+.flip-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: color-mix(in srgb, var(--page) 0%, transparent);
+  transition: background 0.4s;
+  cursor: zoom-out;
+}
+.flip-wrap.open {
+  background: color-mix(in srgb, var(--page) 78%, transparent);
+}
+.flip {
+  position: fixed;
+  transform-origin: 0 0;
+  transition: transform var(--ms) cubic-bezier(0.3, 0.7, 0.2, 1);
+  cursor: default;
+}
+.flip-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform var(--ms) cubic-bezier(0.4, 0.1, 0.2, 1)
+    calc(var(--ms) * 0.12);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border-radius: 1px;
+  box-shadow:
+    42px 71px 23px 0 rgba(0, 0, 0, 0),
+    27px 45px 21px 0 rgba(0, 0, 0, 0.01),
+    15px 25px 18px 0 rgba(0, 0, 0, 0.05),
+    7px 11px 13px 0 rgba(0, 0, 0, 0.09),
+    2px 3px 7px 0 rgba(0, 0, 0, 0.1);
+}
+.flip-face.front {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.flip-face.back {
+  transform: rotateY(180deg);
+  font-family: var(--ui);
+}
+.fb-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: calc(11px * var(--k)) calc(11px * var(--k)) calc(10px * var(--k));
+  display: flex;
+  flex-direction: column;
+  font-family: var(--ui);
+}
+/* Text oben, nimmt den Platz bis zur Karte; Wikipedia-Texte werden gekürzt, bis er passt (BookFlip.jsx) */
+.fb-text {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fb-text.scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.fb-scroll p {
+  margin: 0;
+  font-size: var(--fs-text);
+  line-height: var(--lh-small);
+  font-weight: 500;
+}
+.fb-src {
+  font-size: 0.78em;
+  color: inherit;
+}
+.fb-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: calc(var(--fs-text) * var(--lh-small)); /* immer eine Zeile Abstand zum Text */
+  flex: none;
+  font-family: var(--ui);
+}
+/* Meer: Schriftfarbe des Covers, stark aufgehellt; Land in Cover-Farbe darüber */
+.fb-map .sea {
+  fill: currentColor;
+  opacity: 0.16;
+}
+.fb-map .land {
+  fill: var(--bg);
+  stroke: none;
+}
+.fb-map .borders,
+.fb-map .frame {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+  opacity: 0.55;
+}
+.fb-map .place rect {
+  fill: currentColor;
+  stroke: none;
+}
+.fb-map .place .sym {
+  fill: var(--bg);
+  stroke: none;
+}
+.fb-map .place .lab {
+  fill: currentColor;
+  font-family: var(--ui);
+  font-weight: 500;
+  stroke: var(--bg);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+/* Schließen außerhalb des Buchs (rechts oben daneben; auf schmalen Bildschirmen darüber) */
+.fb-close {
+  position: absolute;
+  top: 0;
+  right: -50px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.flip-wrap.open .fb-close {
+  opacity: 1;
+  transition-delay: calc(var(--ms) * 0.8);
+}
+@media (max-width: 640px) {
+  .fb-close {
+    right: 0;
+    top: -48px;
+  }
+}
+.flip-face.back .cv-tex {
+  z-index: 2;
+  opacity: 0.6;
+} /* Textur auf der Rückseite schwächer, damit der Text lesbar bleibt */
+
+/* Papier-Textur über dem ganzen Cover (Multiplizieren) */
+.cv-tex {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.cv-place {
+  left: calc(15px * var(--k));
+  max-width: 62%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cv-year {
+  right: calc(14px * var(--k));
+  font-variant-numeric: tabular-nums;
+}
+
+/* Übersichtskarte in der Ecke */
+.minimap {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 20;
+  display: grid;
+  gap: 6px;
+  justify-items: end;
+}
+/* Nahansicht (Erkundung): zurück zur Gesamtübersicht, links oben */
+.zoom-out {
+  position: absolute;
+  left: 16px;
+  top: 10px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--ui);
+  font-size: var(--fs-small);
+  padding: 6px 14px 6px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+.zoom-out .ms {
+  font-size: 17px;
+}
+.zoom-out:hover {
+  background: var(--glass-strong);
+}
+.mini-map {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  cursor: crosshair;
+  touch-action: none;
+  padding: 0;
+  box-sizing: content-box;
+}
+.mini-map canvas {
+  display: block;
+}
+.mini-frame {
+  position: absolute;
+  pointer-events: none;
+  border: 2px solid var(--text-primary);
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  border-radius: 2px;
+}
+
+@media (max-width: 700px) {
+  .topnav {
+    padding: 8px 12px;
+    overflow-x: auto;
+  }
+  .topnav .brand {
+    margin-right: 6px;
+  }
+  .shelf-page {
+    padding: 10px 12px 0;
+  }
+  .shelf-legend {
+    margin-left: 0;
+  }
+  .minimap {
+    right: 10px;
+    bottom: 10px;
+  }
+}
+
+/* Karteikarte */
+.book-card {
+  position: fixed;
+  z-index: 50;
+  top: 64px;
+  right: 16px;
+  bottom: 16px;
+  width: min(420px, calc(100vw - 32px));
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.22);
+  padding: 20px 22px;
+}
+.book-card h2 {
+  margin: 4px 0 4px;
+  font-size: 20px;
+  line-height: 1.25;
+}
+.book-card h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.book-card .close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: 0;
+  background: none;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.book-card dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 12px;
+  margin: 14px 0;
+  font-size: 13px;
+}
+.book-card dt {
+  color: var(--text-secondary);
+}
+.book-card dd {
+  margin: 0;
+}
+.book-card .desc {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+.book-card .person {
+  display: flex;
+  gap: 14px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--grid);
+}
+.book-card figure {
+  margin: 0;
+  width: 96px;
+  flex: none;
+}
+.book-card figure img {
+  width: 96px;
+  height: 124px;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 2px;
+  display: block;
+}
+.book-card figcaption {
+  font-size: 10px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.book-card figcaption a {
+  color: inherit;
+}
+.book-card .links {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+}
+.book-card .links a {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 700px) {
+  .spine-text .t {
+    font-size: 12px;
+  }
+}
+
+.burn-note {
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: 3px;
+  margin: 12px 0;
+  background: var(--band);
+  border-left: 3px solid var(--text-primary);
+}
+.burn-note a {
+  color: var(--text-secondary);
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Seite: Hero, Intro, Scrollytelling, Erkundung                                                */
+/* ------------------------------------------------------------------------------------------ */
+h1,
+h2,
+h3,
+.stage-bar,
+.chip,
+.sep-label,
+.shelf-tip,
+.book-card,
+.minimap,
+button,
+select,
+input {
+  font-family: var(--ui);
+}
+
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 520px;
+  overflow: hidden;
+}
+/* Cover: Rahmen ungedreht (Schatten fällt immer nach rechts unten wie bei den Büchern im Regal), Bild darin gedreht.
+   Breite in vw, aber über die Höhe gedeckelt; Cover liegen über dem Text, falls sie hineinragen. */
+.hero-book {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  height: 0;
+  z-index: 2;
+  pointer-events: none;
+  width: min(calc(var(--w) * 1vw), calc(var(--w) * 1.75vh));
+  filter: drop-shadow(2px 3px 3.5px rgba(0, 0, 0, 0.1))
+    drop-shadow(7px 11px 6.5px rgba(0, 0, 0, 0.09))
+    drop-shadow(15px 25px 9px rgba(0, 0, 0, 0.05))
+    drop-shadow(27px 45px 10.5px rgba(0, 0, 0, 0.01));
+}
+.hero-book img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 50%;
+  transform: translate(-50%, -50%) rotate(var(--r));
+}
+/* Titel mittig (Mitte bei 47 % der Höhe). Darunter Strich, Untertitel und Pfeil, symmetrisch bis zum unteren Rand –
+   der Untertitel steht so mittig zwischen Titel und Rand. Strich und Pfeil wachsen mit der Höhe. */
+.hero {
+  --tw: min(55vw, 94vh); /* Titelbreite nach Entwurf */
+  --th: calc(var(--tw) * 285 / 682);
+  --tc: 47%;
+}
+.hero-head {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--tc) - var(--th) / 2);
+  /* leicht nach links: in der Grafik stehen »verbotener« und »BÜCHER« rechts der Mitte (≈ 16 von 682 Einheiten) */
+  transform: translateX(calc(-50% - var(--tw) * 16 / 682));
+  margin: 0;
+  line-height: 0;
+  z-index: 1;
+}
+.hero-title {
+  display: block;
+  width: var(--tw);
+  height: auto;
+}
+.hero-below {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--tc) + var(--th) / 2);
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+}
+/* Abstände: außen (Titel → Strich, Pfeil → Rand) gleich, innen (Strich/Pfeil ↔ Untertitel) etwas kleiner */
+.hero-below .sp {
+  flex: 1;
+}
+.hero-below .sp.in {
+  flex: 0.55;
+}
+.hero-line,
+.scroll-cue {
+  flex: none;
+  width: 2px;
+  height: 8vh;
+  background: var(--text-primary);
+  position: relative;
+}
+.hero-sub {
+  margin: 0;
+  font-family: var(--ui);
+  font-weight: 500;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  max-width: 28em;
+}
+.scroll-cue::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  transform: translateX(-50%);
+  border: 5.5px solid transparent;
+  border-top: 9px solid var(--text-primary);
+  border-bottom: 0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-title {
+    filter: invert(1);
+  }
+}
+@media (max-width: 800px) {
+  /* Handy: eigene Anordnung nach Entwurf (Lage je Buch in HERO_BOOKS[].m), Titel ohne Linksversatz */
+  .hero {
+    --tw: 86vw;
+    --tc: 47%;
+  }
+  .hero-head {
+    transform: translateX(-50%);
+  }
+  .hero-book {
+    left: var(--xm);
+    top: var(--ym);
+    width: calc(var(--wm) * 1vw);
+  }
+  .hero-book img {
+    transform: translate(-50%, -50%) rotate(var(--rm));
+  }
+  .hero-book.desk {
+    display: none;
+  }
+  /* Übersichtskarte der Nahansicht: auf dem Handy zu klein und verdeckt Bücher */
+  .minimap {
+    display: none;
+  }
+  .hero-sub {
+    max-width: 18em;
+  }
+}
+
+.intro-col {
+  max-width: 770px;
+  margin: 0 auto;
+  padding: 18vh 20px 22vh;
+}
+.intro-col .lede {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  margin: 0 0 1.2em;
+  max-width: none;
+  color: var(--text-primary);
+}
+.intro-col a {
+  color: inherit;
+}
+.intro-photo {
+  margin: 56px -60px;
+}
+.intro-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1);
+}
+.intro-photo figcaption {
+  font-size: var(--fs-text);
+  line-height: var(--lh-text);
+  color: var(--text-secondary);
+  margin-top: 10px;
+}
+.intro-photo figcaption a {
+  color: inherit;
+}
+
+/* Scrollytelling: Grafik festgehalten, Textkarten schweben darüber */
+.story {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.story-graphic,
+.explore-graphic {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100vh;
+  padding: 0; /* Bühne randlos */
+}
+.story-graphic {
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;
+  top: 0;
+}
+.story-graphic .shelf-stage,
+.explore-graphic .shelf-stage {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+.story-steps {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+  padding: 0 clamp(16px, 3vw, 40px);
+}
+.step {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+.step.center {
+  justify-content: center;
+}
+.step.spacer {
+  min-height: 110vh;
+}
+.step-card {
+  pointer-events: auto;
+  width: min(460px, 100%);
+  border-radius: 2px;
+  padding: 24px 26px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.14);
+  opacity: 0.4;
+  transition: opacity 0.3s;
+}
+.step.on .step-card {
+  opacity: 1;
+}
+.step-card h2 {
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: var(--fs-heading);
+  line-height: var(--lh-tight);
+  margin: 0 0 12px;
+}
+.step-card p {
+  margin: 0 0 10px;
+  font-size: var(--fs-text);
+  line-height: var(--lh-text);
+}
+.step-card .step-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 0;
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+}
+.step-card .step-hint .ms {
+  font-size: 18px;
+}
+
+/* Leiste über der Grafik: „Geordnet nach …“ links, Chips mittig, Suche rechts (geöffnet überlagert sie die Chips) */
+.stage-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px 18px;
+  min-height: 52px;
+  padding: 10px 24px 0;
+  position: relative;
+  z-index: 4;
+}
+.stage-bar .order {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-small);
+  white-space: nowrap;
+}
+/* „Geordnet nach“: eigenes Aufklappmenü (GroupSelect in Story.jsx) */
+.gsel {
+  position: relative;
+  display: inline-flex;
+}
+.gsel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font: inherit;
+  font-size: var(--fs-small);
+  padding: 3px 10px; /* Pfeil rechts mit demselben Abstand zum Rand wie das Label links */
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.gsel-btn:hover,
+.gsel-btn[aria-expanded="true"] {
+  background: var(--glass-strong);
+}
+.gsel-arrow {
+  width: 10px;
+  height: 6px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3px; /* ≈ Strichstärke von Jost Medium bei 13px (0,1 em) */
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  overflow: visible;
+  transition: transform 0.15s;
+}
+.gsel-btn[aria-expanded="true"] .gsel-arrow {
+  transform: rotate(180deg);
+}
+.gsel-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 10;
+  min-width: 100%;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  font-size: var(--fs-small);
+  line-height: 1.2;
+}
+.gsel-list li {
+  padding: 6px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+.gsel-list li.hi {
+  background: color-mix(in srgb, var(--text-primary) 7%, transparent);
+}
+.gsel-list li[aria-selected="true"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+.bar-right {
+  justify-self: end;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+}
+.search-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+.search-btn:hover {
+  background: var(--glass-strong);
+}
+.search-box {
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 6px 0 11px;
+  border-radius: 3px;
+  color: var(--text-primary);
+  width: min(460px, calc(100vw - 48px));
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.18);
+  animation: grow 0.18s ease-out;
+}
+@keyframes grow {
+  from {
+    width: 34px;
+    opacity: 0.4;
+  }
+}
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: var(--fs-small);
+  color: inherit;
+}
+.search-box input::-webkit-search-cancel-button {
+  display: none;
+}
+.search-box .hits {
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.search-close {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+}
+.search-close .ms {
+  font-size: 19px;
+}
+.search-box .ms,
+.search-btn .ms {
+  font-size: 19px;
+}
+
+/* Themen-Chips: erscheinen mit Einführung der Themen; Erkundung: Klick = nur dieses Thema */
+/* Chips als Inline-Elemente einer Textzeile: bricht die Reihe um, verteilt text-wrap: balance die Chips
+   gleichmäßig auf die Zeilen (statt einem einzelnen Chip in der letzten Zeile) */
+.chips {
+  display: block;
+  text-align: center;
+  text-wrap: balance;
+  line-height: 0;
+  margin: -2.5px -3px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+  pointer-events: none;
+}
+.chips.show {
+  opacity: 1;
+  transform: none;
+}
+.chips.live {
+  pointer-events: auto;
+}
+.chips > * {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 2.5px 3px;
+  line-height: 1.2; /* .chips selbst hat line-height 0, damit nur die Abstände der Chips zählen */
+}
+.chip {
+  white-space: nowrap;
+  font-weight: 500;
+  font-size: var(--fs-small);
+  line-height: 1.2;
+  cursor: default;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1.5px solid var(--c);
+  background: var(--c);
+  color: var(--ink);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.chips.live .chip {
+  cursor: pointer;
+}
+.chip:disabled {
+  opacity: 1;
+}
+.chip.off {
+  background: transparent;
+  color: var(--chip-off); /* abgewählt: bewusst grau (Zustand, keine Textfarbe) */
+  border-color: color-mix(in srgb, var(--c) 70%, transparent);
+}
+.chip:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+/* Erkundung: eigene Grafik, gleich aufgebaut */
+.explore-head {
+  max-width: 770px;
+  margin: 0 auto;
+  padding: 20vh 20px 8vh;
+} /* wie .intro-col */
+.explore-head h2 {
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: var(--fs-display);
+  margin: 0 0 14px;
+}
+.explore-head p {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.intro-photo.list {
+  margin: 56px auto;
+  max-width: 460px;
+}
+.intro-photo.list img {
+  filter: none;
+}
+/* Methodik und Quellen */
+.method {
+  max-width: 770px;
+  margin: 0 auto;
+  padding: 18vh 20px 12vh;
+  font-size: var(--fs-text);
+  line-height: var(--lh-text);
+}
+.method h2 {
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: var(--fs-heading);
+  line-height: var(--lh-tight);
+  margin: 0 0 28px;
+}
+.method h3 {
+  font-weight: 500;
+  font-size: var(--fs-text);
+  margin: 32px 0 8px;
+}
+.method p {
+  margin: 0 0 12px;
+}
+.method a {
+  color: inherit;
+}
+.method .portraits {
+  margin-top: 14px;
+  font-size: var(--fs-small);
+}
+.method .portraits summary {
+  cursor: pointer;
+  font-family: var(--ui);
+  font-weight: 500;
+}
+.method .portraits ul {
+  margin: 10px 0 0;
+  padding-left: 1.1em;
+  columns: 2 260px;
+  column-gap: 28px;
+  line-height: var(--lh-small);
+}
+.method .portraits li {
+  break-inside: avoid;
+  margin-bottom: 4px;
+}
+.method .credits {
+  margin: 0;
+  padding-left: 1.1em;
+  display: grid;
+  gap: 8px;
+  font-size: var(--fs-text);
+  line-height: var(--lh-text);
+}
+.page-foot {
+  padding: 28px clamp(16px, 3vw, 40px) 48px;
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  max-width: 900px;
+}
+.page-foot a {
+  color: inherit;
+}
+
+@media (max-width: 800px) {
+  .intro-photo {
+    margin: 40px 0;
+  }
+  .stage-bar {
+    grid-template-columns: 1fr auto;
+    padding: 8px 10px 0;
+    gap: 6px 10px;
+  }
+  .stage-bar .chips {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .search-box {
+    width: calc(100vw - 20px);
+  }
+  .story-steps {
+    padding: 0 12px;
+  }
+  .step {
+    align-items: flex-end;
+    padding-bottom: 64px;
+  }
+  .step.center {
+    align-items: center;
+    padding-bottom: 0;
+  }
+  .step-card {
+    opacity: 1;
+    width: 100%;
+  }
+  .step:not(.on) .step-card {
+    opacity: 0;
+  }
+  .chip {
+    font-size: 11px;
+    padding: 1px 8px;
+  }
+}
+
+/* Impressum am Seitenende */
+.imprint {
+  max-width: 770px;
+  margin: 0 auto;
+  padding: 0 20px 14vh;
+  font-size: var(--fs-text);
+  line-height: var(--lh-text);
+  color: var(--text-primary);
+} /* wie .method */
+.imprint-logo {
+  display: block;
+  width: 200px;
+  height: auto;
+  margin: 0 0 16px;
+}
+.imprint p {
+  margin: 0;
+}
+.imprint a {
+  color: inherit;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .imprint-logo {
+    filter: invert(1);
+  }
+}
+
+/* Links (auch Text-Knöpfe): Unterstreichung so kräftig wie der Strich von Jost Medium (≈ 0,1 em) */
+a,
+.linkbtn {
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.2em;
+}
+
+/* Weiße Flächen einheitlich: halbtransparent mit Hintergrund-Unschärfe (Farben: --glass in index.css) */
+.topnav,
+.shelf-bar .search,
+.shelf-tip,
+.fb-close,
+.zoom-out,
+.mini-map,
+.book-card,
+.step-card,
+.gsel-btn,
+.gsel-list,
+.search-btn,
+.search-box {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* Quellenverweise: unauffällige hochgestellte Zahl */
+sup.fn {
+  font-size: 0.62em;
+  line-height: 0;
+  vertical-align: super;
+  margin-left: 0.08em;
+}
+sup.fn a {
+  color: var(--text-primary);
+  text-decoration: none;
+  padding: 0 0.1em;
+}
+sup.fn a:hover {
+  text-decoration: underline;
+}
+.method .notes {
+  padding-left: 1.4em;
+  margin: 0 0 1em;
+}
+.method .notes li {
+  margin-bottom: 0.3em;
+  scroll-margin-top: 80px;
+}
+.method .notes li:target {
+  background: var(--chip-off, rgba(0, 0, 0, 0.06));
+}

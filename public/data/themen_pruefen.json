@@ -1,0 +1,346 @@
+{
+ "157": {
+  "t": "lit",
+  "why": "Katalog-Gattung Roman/Erzählung; laut Methodik geht die Gattung vor dem Thema"
+ },
+ "211": {
+  "t": "lit",
+  "why": "Gedichte; Gattung vor Thema"
+ },
+ "397": {
+  "t": "ns",
+  "why": "Buch über Antisemitismus/„Judenfrage“ – Thema NS & Faschismus"
+ },
+ "625": {
+  "t": "culture",
+  "why": "Mystik/Zahlenphilosophie – Kultur, Philosophie & Religion"
+ },
+ "718": {
+  "t": "lit",
+  "why": "Katalog-Gattung Roman/Erzählung; laut Methodik geht die Gattung vor dem Thema"
+ },
+ "868": {
+  "t": "ns",
+  "why": "Titel deutet auf die NS-Judenverfolgung – unsicher"
+ },
+ "1258": {
+  "t": "kom",
+  "why": "sowjetische Verfassung"
+ },
+ "1318": {
+  "t": "kom",
+  "why": "Titel: Kommunismus"
+ },
+ "1510": {
+  "t": "culture",
+  "why": "Titel klingt nach Sachbuch über Klöster, nicht nach Belletristik"
+ },
+ "1717": {
+  "t": "lit",
+  "why": "Katalog-Gattung Roman/Erzählung; laut Methodik geht die Gattung vor dem Thema"
+ },
+ "1816": {
+  "t": "kom",
+  "why": "Titel: Klassenkampf – politische Schrift"
+ },
+ "2080": {
+  "t": "lit",
+  "why": "Katalog-Gattung Roman/Erzählung; laut Methodik geht die Gattung vor dem Thema"
+ },
+ "2398": {
+  "t": "ns",
+  "why": "Titel: Frau im Dritten Reich – NS-Thema"
+ },
+ "2578": {
+  "t": "lit",
+  "why": "Katalog-Gattung Dichtung (Versepos); Gattung vor Thema"
+ },
+ "2683": {
+  "t": "sex",
+  "why": "Paul Englisch: Sittengeschichte der Erotik, Sachbuch"
+ },
+ "2737": {
+  "t": "sex",
+  "why": "Sachbuch über das Sexualleben von Frauen"
+ },
+ "2839": {
+  "t": "ns",
+  "why": "Titel: Hakenkreuz – NS-Thema"
+ },
+ "2944": {
+  "t": "kom",
+  "why": "Titel: Marxismus"
+ },
+ "2947": {
+  "t": "ns",
+  "why": "Buch über Antisemitismus/„Judenfrage“ – Thema NS & Faschismus"
+ },
+ "3202": {
+  "t": "ns",
+  "why": "Buch über Antisemitismus/„Judenfrage“ – Thema NS & Faschismus"
+ },
+ "3322": {
+  "t": "ns",
+  "why": "Buch über Antisemitismus/„Judenfrage“ – Thema NS & Faschismus"
+ },
+ "3952": {
+  "t": "lit",
+  "why": "Katalog-Gattung Roman/Erzählung; laut Methodik geht die Gattung vor dem Thema"
+ },
+ "4483": {
+  "t": "ns",
+  "why": "Buch über Antisemitismus/„Judenfrage“ – Thema NS & Faschismus"
+ },
+ "4540": {
+  "t": "culture",
+  "why": "Titel: Kirchenaustritt – Religion"
+ },
+ "4618": {
+  "t": "kom",
+  "why": "Titel: kommunistische Gesellschaft"
+ },
+ "4900": {
+  "t": "sex",
+  "why": "Sachbuch über Prostitution – Familie, Körper & Psyche"
+ },
+ "4906": {
+  "t": "ns",
+  "why": "Rassentheorie – NS & Faschismus (Zollschan als Kritiker der Rassenlehre)"
+ },
+ "5020": {
+  "t": "lit",
+  "why": "Célines Roman »Reise ans Ende der Nacht«; Gattung vor Thema"
+ },
+ "5125": {
+  "t": "culture",
+  "why": "Theaterkritiker Ihering – Kultur"
+ },
+ "5320": {
+  "t": "sex",
+  "why": "Sachbuch über Prostitution – Familie, Körper & Psyche"
+ },
+ "5578": {
+  "t": "kom",
+  "why": "Schrift über Sozialismus"
+ },
+ "5587": {
+  "t": "lit",
+  "why": "Katalog-Gattung Roman/Erzählung; laut Methodik geht die Gattung vor dem Thema"
+ },
+ "5674": {
+  "t": "lit",
+  "why": "Katalog-Gattung Roman/Erzählung; laut Methodik geht die Gattung vor dem Thema – unsicher, evtl. Bildband"
+ },
+ "5845": {
+  "t": "lit",
+  "why": "Katalog-Gattung Roman/Erzählung; laut Methodik geht die Gattung vor dem Thema"
+ },
+ "6259": {
+  "t": "kom",
+  "why": "vermutlich Erlebnisbericht über die Sowjetunion – unsicher"
+ },
+ "6355": {
+  "t": "ns",
+  "why": "Buch über Antisemitismus/„Judenfrage“ – Thema NS & Faschismus"
+ },
+ "6796": {
+  "t": "kom",
+  "why": "Räte-China – kommunistische Bewegung"
+ },
+ "6853": {
+  "t": "ns",
+  "why": "Titel: Hitler, Nationalsozialismus"
+ },
+ "7390": {
+  "t": "kom",
+  "why": "Titel: Marxismus"
+ },
+ "8206": {
+  "t": "lit",
+  "why": "Katalog-Gattung Roman/Erzählung; laut Methodik geht die Gattung vor dem Thema"
+ },
+ "8659": {
+  "t": "kom",
+  "why": "Schrift über Cabet und den Kommunismus"
+ },
+ "8707": {
+  "t": "ns",
+  "why": "Buch über Antisemitismus/„Judenfrage“ – Thema NS & Faschismus"
+ },
+ "8779": {
+  "t": "sex",
+  "why": "Sachbuch über Ehe – Familie, Körper & Psyche"
+ },
+ "8929": {
+  "t": "ns",
+  "why": "Braunbuch über den Hitler-Terror"
+ },
+ "8977": {
+  "t": "ns",
+  "why": "Buch über Antisemitismus/„Judenfrage“ – Thema NS & Faschismus"
+ },
+ "9109": {
+  "t": "lit",
+  "why": "Katalog-Gattung Roman/Erzählung; laut Methodik geht die Gattung vor dem Thema"
+ },
+ "9346": {
+  "t": "war",
+  "why": "Essay des Theologen Ragaz über den Krieg, kein literarisches Werk"
+ },
+ "9454": {
+  "t": "sex",
+  "why": "Titel klingt nach sexualwissenschaftlicher Schrift (Homosexualität) – unsicher, ob Roman"
+ },
+ "9460": {
+  "t": "ns",
+  "why": "Rassentheorie – NS & Faschismus"
+ },
+ "9547": {
+  "t": "lit",
+  "why": "Katalog-Gattung Roman/Erzählung; laut Methodik geht die Gattung vor dem Thema"
+ },
+ "9706": {
+  "t": "sex",
+  "why": "Sachbuch über Ehe – Familie, Körper & Psyche"
+ },
+ "9847": {
+  "t": "ns",
+  "why": "Brief an Hitler – NS-Thema"
+ },
+ "9904": {
+  "t": "kom",
+  "why": "Volksfront-Schrift über Kommunisten"
+ },
+ "9958": {
+  "t": "ns",
+  "why": "Titel: Nationalsozialismus"
+ },
+ "10225": {
+  "t": "ns",
+  "why": "Buch über Antisemitismus/„Judenfrage“ – Thema NS & Faschismus"
+ },
+ "10234": {
+  "t": "lit",
+  "why": "Katalog-Gattung Roman/Erzählung; laut Methodik geht die Gattung vor dem Thema"
+ },
+ "10339": {
+  "t": "lit",
+  "why": "Katalog-Gattung Roman/Erzählung; laut Methodik geht die Gattung vor dem Thema"
+ },
+ "10654": {
+  "t": "lit",
+  "why": "Katalog-Gattung Roman/Erzählung; laut Methodik geht die Gattung vor dem Thema"
+ },
+ "10816": {
+  "t": "culture",
+  "why": "Bekennende Kirche – Religion"
+ },
+ "10846": {
+  "t": "sex",
+  "why": "Sachbuch über Ehe – Familie, Körper & Psyche"
+ },
+ "10945": {
+  "t": "lit",
+  "why": "Clelands Roman »Fanny Hill«; Gattung vor Thema"
+ },
+ "11137": {
+  "t": "ns",
+  "why": "»Schwarze Front« der NS-Dissidenten um Otto Strasser"
+ },
+ "11149": {
+  "t": "lit",
+  "why": "Katalog-Gattung Roman/Erzählung; laut Methodik geht die Gattung vor dem Thema"
+ },
+ "11386": {
+  "t": "sex",
+  "why": "Sachbuch über Ehe und Prostitution – Familie, Körper & Psyche"
+ },
+ "11551": {
+  "t": "kom",
+  "why": "Titel: Marxismus"
+ },
+ "11695": {
+  "t": "ns",
+  "why": "Titel: Adolf Hitler – NS-Thema"
+ },
+ "11851": {
+  "t": "lit",
+  "why": "Katalog-Gattung Roman/Erzählung; laut Methodik geht die Gattung vor dem Thema"
+ },
+ "11911": {
+  "t": "ns",
+  "why": "Titel: Nationalsozialismus"
+ },
+ "11920": {
+  "t": "sex",
+  "why": "Titel klingt nach sexualwissenschaftlicher Schrift (Homosexualität) – unsicher, ob Roman"
+ },
+ "11998": {
+  "t": "ns",
+  "why": "Rassentheorie – NS & Faschismus"
+ },
+ "12013": {
+  "t": "war",
+  "why": "Titel: Abrüstung und Frieden"
+ },
+ "12061": {
+  "t": "ns",
+  "why": "Buch über Antisemitismus/„Judenfrage“ – Thema NS & Faschismus"
+ },
+ "12190": {
+  "t": "kom",
+  "why": "proletarische Freidenkerbewegung – Arbeiterbewegung"
+ },
+ "12208": {
+  "t": "sex",
+  "why": "Sachbuch über Sexualität in Literatur und Kunst"
+ },
+ "12259": {
+  "t": "culture",
+  "why": "Bekennende Kirche – Religion"
+ },
+ "12403": {
+  "t": "war",
+  "why": "Titel: Aufrüstung, Krieg"
+ },
+ "12415": {
+  "t": "ns",
+  "why": "Titel: völkische Führer"
+ },
+ "12661": {
+  "t": "sex",
+  "why": "Sachbuch über Ehe – Familie, Körper & Psyche"
+ },
+ "12673": {
+  "t": "ns",
+  "why": "Buch über Antisemitismus/„Judenfrage“ – Thema NS & Faschismus"
+ },
+ "13168": {
+  "t": "kom",
+  "why": "Schrift über Marxismus"
+ },
+ "13192": {
+  "t": "lit",
+  "why": "Katalog-Gattung Roman/Erzählung; laut Methodik geht die Gattung vor dem Thema"
+ },
+ "13828": {
+  "t": "sex",
+  "why": "Sachbuch über Prostitution – Familie, Körper & Psyche"
+ },
+ "14053": {
+  "t": "lit",
+  "why": "Katalog-Gattung Roman/Erzählung; laut Methodik geht die Gattung vor dem Thema (Gedichte)"
+ },
+ "14077": {
+  "t": "ns",
+  "why": "Titel: Nazis"
+ },
+ "14089": {
+  "t": "ns",
+  "why": "Rassentheorie – NS & Faschismus (Rassenpflege)"
+ },
+ "14209": {
+  "t": "lit",
+  "why": "Erzählungen des Sozialisten Otto-Walster; „NS“ kam nur aus einem Hinweis"
+ }
+}
