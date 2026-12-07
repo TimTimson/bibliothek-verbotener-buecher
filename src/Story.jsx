@@ -688,7 +688,7 @@ export default function Story() {
 
       <section className="intro-col">
         <p className="lede">
-          Um die NS-Ideologie in der Bevölkerung zu verbreiten, gründete
+          Um die Literatur und den Buchhandel zu kontrollieren, gründete
           Propagandaminister Joseph Goebbels 1933 in Berlin die
           Reichs&shy;schrifttums&shy;kammer. Diese gab ab 1935 die{" "}
           <i>Liste des schädlichen und unerwünschten Schrifttums</i> heraus. Sie
